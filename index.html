@@ -393,7 +393,7 @@ details[open] summary{margin-bottom:8px;color:var(--ac)}
       </div>
     </div>
     <div class="top-actions">
-      <span id="aistat" class="ai-pill"><span class="dot" id="aidot"></span>Checking AI…</span>
+      <span id="aistat" class="ai-pill" role="status"><span class="dot" id="aidot"></span>Checking AI…</span>
       <button id="aibtn" class="sec" type="button" style="display:none;padding:6px 12px;font-size:12.5px">Recheck AI</button>
       <button id="themetoggle" class="sec" type="button" style="padding:6px 12px;font-size:12.5px" title="Switch light or dark theme">Dark Mode</button>
       <button id="resetall" class="sec" type="button" style="padding:6px 12px;font-size:12.5px" title="Clear saved browser draft">Reset All</button>
@@ -534,6 +534,7 @@ const STOP=new Set("the and for with that this from using given various basic ab
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const AI_ENDPOINT="/api/ai";
 let S=null,GEMINI_COOLDOWN_UNTIL=0;
 
 /* ---------- Theme Switcher ---------- */
@@ -702,16 +703,17 @@ function genJ(i,k){const id=i+"_"+k;if(!S.ed[id])S.j[id]=just(i,k)}
 async function askAI(prompt,tier){
  for(let attempt=0;attempt<3;attempt++){
   try{
-   const r=await fetch("/.netlify/functions/ai",{
+   const r=await fetch(AI_ENDPOINT,{
     method:"POST",
     headers:{"Content-Type":"application/json"},
-    body:JSON.stringify({prompt,tier:tier||"default",skipGemini:Date.now()<GEMINI_COOLDOWN_UNTIL})
+    body:JSON.stringify({prompt,tier:tier||"default",skipGemini:Date.now()<GEMINI_COOLDOWN_UNTIL}),
+    signal:AbortSignal.timeout(28000)
    });
    const j=await r.json().catch(()=>null);
    if(j&&j.geminiRateLimited){
     GEMINI_COOLDOWN_UNTIL=Date.now()+30*60*1000;
    }
-   if(r.ok&&j&&j.ok&&j.data){
+   if(r.ok&&j&&j.ok&&Array.isArray(j.data)){
     return{data:j.data,by:`${j.provider||"AI"} (${j.model||"default"})`};
    }
    if(r.status===429&&attempt<2){await sleep(3000*(attempt+1));continue}
@@ -727,16 +729,16 @@ async function askAI(prompt,tier){
 async function initAI(){
  const b=$("aistat"),btn=$("aibtn");
  b.innerHTML='<span class="dot" id="aidot"></span>Checking AI…';
+ btn.style.display="none";
  try{
-  const r=await fetch("/.netlify/functions/ai");
-  const j=r.ok?await r.json():await r.json().catch(()=>null);
-  if(j&&j.ok){
+  const r=await fetch(AI_ENDPOINT,{signal:AbortSignal.timeout(6000)});
+  const j=await r.json().catch(()=>null);
+  if(r.ok&&j&&j.ok&&(j.gemini||j.groq)){
    const label=j.gemini&&j.groq?"Gemini + Groq Ready":j.gemini?"Gemini AI Ready":"Groq AI Ready";
    b.innerHTML=`<span class="dot ok"></span><b>${label}</b>`;
-   btn.style.display="none";
    return;
   }
-  const reason=(j&&j.error)||"API keys not set";
+  const reason=(j&&j.error)||"AI service unavailable";
   b.innerHTML=`<span class="dot warn"></span><b>Offline Mode:</b> ${esc(reason)}`;
   btn.style.display="inline-flex";
  }catch(e){
