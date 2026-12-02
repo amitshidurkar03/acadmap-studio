@@ -93,12 +93,27 @@ html{scroll-padding-top:76px}
 *{box-sizing:border-box}
 body{
   margin:0;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
   background-color:var(--bg);
   background-image:var(--bg-grad);
   background-repeat:no-repeat;
   color:var(--tx);
   font:14.5px/1.55 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   -webkit-font-smoothing:antialiased;
+}
+
+/* Hide floating Netlify badge if injected */
+a[href*="netlify.com"][style*="fixed"],
+div[id*="netlify-badge"],
+div[class*="netlify-badge"],
+iframe[src*="netlify.com"],
+iframe[title*="Netlify" i]{
+  display:none !important;
+  visibility:hidden !important;
+  opacity:0 !important;
+  pointer-events:none !important;
 }
 
 .topbar{
@@ -166,7 +181,7 @@ body{
   box-shadow:var(--shadow-sm);
 }
 
-main{max-width:1040px;margin:0 auto;padding:22px 18px 64px}
+main{width:100%;max-width:1040px;margin:0 auto;padding:22px 18px 36px;flex:1}
 h1{font-size:24px;font-weight:700;letter-spacing:-0.025em;margin:0 0 6px;color:var(--tx)}
 h2{font-size:16px;font-weight:700;letter-spacing:-0.015em;margin:0 0 12px;color:var(--tx);display:flex;align-items:center;gap:8px}
 .sub{color:var(--mu);margin:0 0 20px;font-size:14px;max-width:760px}
@@ -366,10 +381,29 @@ details[open] summary{margin-bottom:8px;color:var(--ac)}
 .dot.warn{background:#f59e0b;box-shadow:0 0 0 3px rgba(245,158,11,0.2)}
 
 .step-footer{
-  margin:14px 0 28px !important;
+  margin:14px 0 12px !important;
   padding-top:16px;
   border-top:1px solid var(--bd);
   justify-content:space-between;
+}
+
+.site-footer{
+  width:100%;
+  max-width:1040px;
+  margin:0 auto;
+  padding:18px 18px 34px;
+  border-top:1px solid var(--bd);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  font-size:13px;
+  color:var(--mu);
+}
+.site-footer strong{
+  color:var(--tx);
+  font-weight:600;
 }
 
 @media (max-width:640px){
@@ -508,7 +542,28 @@ PSO2: Construction, Execution and Maintenance: execute civil engineering constru
 <div class="card"><h2>Review &amp; Edit Generated Plans</h2><div id="lpr"><span class="note">Generated lecture plans will appear here for review before downloading.</span></div></div>
 </div>
 </main>
+
+<footer class="site-footer">
+  <span><strong>AcadMap Studio</strong> · MSBTE K-Scheme Academic Documentation Suite</span>
+  <span>Copyright &copy; Amit Shidurkar 2026-27</span>
+</footer>
+
 <script>
+/* ---------- Hide Injected Netlify Badge ---------- */
+(function hideNetlifyBadge(){
+ const clean=()=>{
+  document.querySelectorAll('a[href*="netlify.com"],iframe[src*="netlify"],[id*="netlify"],[class*="netlify"]').forEach(el=>{
+   if(el.closest("main")||el.closest("header")||el.closest("footer"))return;
+   const st=getComputedStyle(el);
+   if(st.position==="fixed"||el.tagName==="IFRAME")el.remove();
+  });
+ };
+ clean();
+ const obs=new MutationObserver(clean);
+ obs.observe(document.body,{childList:true,subtree:true});
+ setTimeout(()=>obs.disconnect(),15000);
+})();
+
 const PO=[
 ["PO1","Basic and Discipline specific knowledge","Apply fundamental mathematics, science, and engineering principles to solve technical issues."],
 ["PO2","Problem analysis","Identify and analyze well-defined engineering problems using standard methods."],
