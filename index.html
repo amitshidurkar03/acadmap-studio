@@ -268,6 +268,10 @@ input[type="checkbox"]{
   cursor:pointer;
   flex-shrink:0;
 }
+input[type="file"]{
+  padding:7px 10px;
+  font-size:13px;
+}
 textarea{resize:vertical;min-height:108px;line-height:1.5}
 .hint{font-size:12px;color:var(--mu2);margin-top:5px}
 
@@ -448,6 +452,15 @@ PSO2: Construction, Execution and Maintenance: execute civil engineering constru
 <div><label for="kcname">Course name (not in built-in list)</label><input id="kcname" placeholder="e.g. Advance Construction Techniques"></div>
 <div><label for="kcsem">Semester</label><select id="kcsem"><option value="1">Semester I (FYCE)</option><option value="2">Semester II (FYCE)</option><option value="3" selected>Semester III (SYCE)</option><option value="4">Semester IV (SYCE)</option><option value="5">Semester V (TYCE)</option><option value="6">Semester VI (TYCE)</option></select></div>
 </div>
+<div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--bd);display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+  <img id="klogoprev" alt="Institute Logo" style="width:42px;height:42px;border-radius:8px;border:1px solid var(--bd);object-fit:contain;background:#fff;padding:2px">
+  <div style="flex:1;min-width:220px">
+    <label for="klogo">Institute Logo for PDFs (optional PNG/JPG)</label>
+    <input type="file" id="klogo" accept="image/png,image/jpeg,image/webp">
+    <div id="klogoinfo" class="hint">Using built-in Trinity Polytechnic crest. Upload a PNG/JPG to replace it.</div>
+  </div>
+  <button type="button" id="klogorst" class="sec" style="padding:7px 12px;font-size:12.5px">Reset Logo</button>
+</div>
 </div>
 <div class="card"><h2>Semester Duration &amp; Teaching Schedule</h2>
 <div class="grid"><div><label for="kfrom">Semester starts</label><input type="date" id="kfrom"></div><div><label for="kto">Semester ends</label><input type="date" id="kto"></div></div>
@@ -541,6 +554,93 @@ let S=null,GEMINI_COOLDOWN_UNTIL=0;
  };
 })();
 
+/* ---------- Valid PNG Logo Generator & Safe PDF Embedder ---------- */
+const LOGO_STORAGE_KEY="copo_custom_logo_v1";
+function makeDefaultLogo(){
+ try{
+  const cv=document.createElement("canvas");
+  cv.width=240;cv.height=240;
+  const ctx=cv.getContext("2d");
+  if(!ctx)return null;
+  ctx.fillStyle="#1e3a8a";
+  ctx.beginPath();ctx.arc(120,120,114,0,Math.PI*2);ctx.fill();
+  ctx.strokeStyle="#d97706";ctx.lineWidth=8;
+  ctx.beginPath();ctx.arc(120,120,104,0,Math.PI*2);ctx.stroke();
+  ctx.fillStyle="#ffffff";
+  ctx.beginPath();ctx.arc(120,120,94,0,Math.PI*2);ctx.fill();
+  ctx.textAlign="center";ctx.textBaseline="middle";
+  ctx.fillStyle="#1e3a8a";ctx.font="bold 22px Georgia, serif";
+  ctx.fillText("KJEI'S",120,66);
+  ctx.fillStyle="#b45309";ctx.font="bold 30px Georgia, serif";
+  ctx.fillText("TRINITY",120,112);
+  ctx.fillStyle="#1e3a8a";ctx.font="bold 17px Georgia, serif";
+  ctx.fillText("POLYTECHNIC",120,146);
+  ctx.fillStyle="#475569";ctx.font="bold 15px Georgia, serif";
+  ctx.fillText("PUNE",120,174);
+  return{url:cv.toDataURL("image/png"),w:240,h:240,custom:false};
+ }catch(_){return null}
+}
+function loadLogo(){
+ try{
+  const raw=localStorage.getItem(LOGO_STORAGE_KEY);
+  if(raw){
+   const parsed=JSON.parse(raw);
+   if(parsed&&typeof parsed.url==="string"&&parsed.url.startsWith("data:image/png;base64,")){
+    return{url:parsed.url,w:parsed.w||240,h:parsed.h||240,custom:true};
+   }
+  }
+ }catch(_){}
+ return makeDefaultLogo();
+}
+let LOGO=loadLogo();
+function syncLogoPreview(){
+ const img=$("klogoprev"),info=$("klogoinfo");
+ if(LOGO&&LOGO.url){
+  img.src=LOGO.url;
+  info.textContent=LOGO.custom?"Custom institute logo active (saved in browser).":"Using built-in Trinity Polytechnic crest. Upload a PNG/JPG to replace it.";
+ }
+}
+function drawLogo(d,x,y,boxW,boxH){
+ if(!LOGO||!LOGO.url)return;
+ try{
+  const r=Math.min(boxW/LOGO.w,boxH/LOGO.h);
+  const w=LOGO.w*r,h=LOGO.h*r;
+  d.addImage(LOGO.url,"PNG",x+(boxW-w)/2,y+(boxH-h)/2,w,h);
+ }catch(_){}
+}
+$("klogo").onchange=e=>{
+ const file=e.target.files&&e.target.files[0];
+ if(!file)return;
+ const reader=new FileReader();
+ reader.onload=()=>{
+  const im=new Image();
+  im.onload=()=>{
+   const maxSide=360;
+   const scale=Math.min(1,maxSide/Math.max(im.width,im.height));
+   const w=Math.max(1,Math.round(im.width*scale));
+   const h=Math.max(1,Math.round(im.height*scale));
+   const cv=document.createElement("canvas");
+   cv.width=w;cv.height=h;
+   const ctx=cv.getContext("2d");
+   ctx.drawImage(im,0,0,w,h);
+   const pngUrl=cv.toDataURL("image/png");
+   LOGO={url:pngUrl,w,h,custom:true};
+   try{localStorage.setItem(LOGO_STORAGE_KEY,JSON.stringify({url:pngUrl,w,h}))}catch(_){}
+   syncLogoPreview();
+  };
+  im.onerror=()=>{$("klogoinfo").textContent="Could not read that image file. Please choose a valid PNG or JPG."};
+  im.src=reader.result;
+ };
+ reader.readAsDataURL(file);
+};
+$("klogorst").onclick=()=>{
+ localStorage.removeItem(LOGO_STORAGE_KEY);
+ $("klogo").value="";
+ LOGO=makeDefaultLogo();
+ syncLogoPreview();
+};
+syncLogoPreview();
+
 function extractArray(r){
  if(Array.isArray(r))return r;
  if(r&&typeof r==="object"){for(const v of Object.values(r))if(Array.isArray(v))return v}
@@ -598,6 +698,54 @@ function just(i,key){
 function keys(){return PO.map(p=>p[0]).concat(S.psos.map((_,i)=>"PSO"+(i+1)))}
 function genJ(i,k){const id=i+"_"+k;if(!S.ed[id])S.j[id]=just(i,k)}
 
+/* ---------- Gemini + Groq Failover Client ---------- */
+async function askAI(prompt,tier){
+ for(let attempt=0;attempt<3;attempt++){
+  try{
+   const r=await fetch("/.netlify/functions/ai",{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({prompt,tier:tier||"default",skipGemini:Date.now()<GEMINI_COOLDOWN_UNTIL})
+   });
+   const j=await r.json().catch(()=>null);
+   if(j&&j.geminiRateLimited){
+    GEMINI_COOLDOWN_UNTIL=Date.now()+30*60*1000;
+   }
+   if(r.ok&&j&&j.ok&&j.data){
+    return{data:j.data,by:`${j.provider||"AI"} (${j.model||"default"})`};
+   }
+   if(r.status===429&&attempt<2){await sleep(3000*(attempt+1));continue}
+   return{error:(j&&j.error)||`AI server error (${r.status})`};
+  }catch(e){
+   if(attempt<2){await sleep(2000*(attempt+1));continue}
+   return{error:"Network error reaching AI backend."};
+  }
+ }
+ return{error:"AI request failed after retries."};
+}
+
+async function initAI(){
+ const b=$("aistat"),btn=$("aibtn");
+ b.innerHTML='<span class="dot" id="aidot"></span>Checking AI…';
+ try{
+  const r=await fetch("/.netlify/functions/ai");
+  const j=r.ok?await r.json():await r.json().catch(()=>null);
+  if(j&&j.ok){
+   const label=j.gemini&&j.groq?"Gemini + Groq Ready":j.gemini?"Gemini AI Ready":"Groq AI Ready";
+   b.innerHTML=`<span class="dot ok"></span><b>${label}</b>`;
+   btn.style.display="none";
+   return;
+  }
+  const reason=(j&&j.error)||"API keys not set";
+  b.innerHTML=`<span class="dot warn"></span><b>Offline Mode:</b> ${esc(reason)}`;
+  btn.style.display="inline-flex";
+ }catch(e){
+  b.innerHTML='<span class="dot warn"></span><b>Local / Offline Mode</b>';
+  btn.style.display="inline-flex";
+ }
+}
+$("aibtn").onclick=initAI;
+
 async function build(){
  const kc=kcourse();
  if(!kc){alert("Please enter a valid 6-digit course code (and course name if not in the list) in Step 1.");return}
@@ -645,57 +793,6 @@ function copy(text,label){
  try{navigator.clipboard.writeText(text).then(done,fb)}catch(e){fb()}
 }
 const san=s=>String(s==null?"":s).replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[–—]/g,"-").replace(/…/g,"...").replace(/[^\x20-\x7E\n]/g,"");
-const DEFAULT_LOGO={url:"data:image/png;base64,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",w:368,h:324};
-let LOGO=DEFAULT_LOGO;
-
-/* ---------- Gemini + Groq Failover Client ---------- */
-async function askAI(prompt,tier){
- const skipGemini=Date.now()<GEMINI_COOLDOWN_UNTIL;
- for(let attempt=0;attempt<3;attempt++){
-  try{
-   const r=await fetch("/.netlify/functions/ai",{
-    method:"POST",
-    headers:{"Content-Type":"application/json"},
-    body:JSON.stringify({prompt,tier:tier||"default",skipGemini:Date.now()<GEMINI_COOLDOWN_UNTIL})
-   });
-   const j=await r.json().catch(()=>null);
-   if(j&&j.geminiRateLimited){
-    GEMINI_COOLDOWN_UNTIL=Date.now()+30*60*1000;
-   }
-   if(r.ok&&j&&j.ok&&j.data){
-    return{data:j.data,by:`${j.provider||"AI"} (${j.model||"default"})`};
-   }
-   if(r.status===429&&attempt<2){await sleep(3000*(attempt+1));continue}
-   return{error:(j&&j.error)||`AI server error (${r.status})`};
-  }catch(e){
-   if(attempt<2){await sleep(2000*(attempt+1));continue}
-   return{error:"Network error reaching AI backend."};
-  }
- }
- return{error:"AI request failed after retries."};
-}
-
-async function initAI(){
- const b=$("aistat"),btn=$("aibtn");
- b.innerHTML='<span class="dot" id="aidot"></span>Checking AI…';
- try{
-  const r=await fetch("/.netlify/functions/ai");
-  const j=r.ok?await r.json():await r.json().catch(()=>null);
-  if(j&&j.ok){
-   const label=j.gemini&&j.groq?"Gemini + Groq Ready":j.gemini?"Gemini AI Ready":"Groq AI Ready";
-   b.innerHTML=`<span class="dot ok"></span><b>${label}</b>`;
-   btn.style.display="none";
-   return;
-  }
-  const reason=(j&&j.error)||"API keys not set";
-  b.innerHTML=`<span class="dot warn"></span><b>Offline Mode:</b> ${esc(reason)}`;
-  btn.style.display="inline-flex";
- }catch(e){
-  b.innerHTML='<span class="dot warn"></span><b>Local / Offline Mode</b>';
-  btn.style.display="inline-flex";
- }
-}
-$("aibtn").onclick=initAI;
 
 async function aiMap(){
  const st=$("status");
@@ -755,7 +852,7 @@ function makePDF(){
  const bar=(h,rgb,txt,tc)=>{d.setFillColor(...rgb);d.rect(M,y,CW,h,"FD");d.setTextColor(...tc);d.setFont("times","bold");d.setFontSize(12);T(txt,W/2,y+h/2+1.6,{align:"center"});d.setTextColor(0);y+=h};
  const header=title=>{
   d.setDrawColor(0);d.setLineWidth(.4);d.rect(M,M,CW,H);
-  if(LOGO){const r=Math.min(26/LOGO.w,26/LOGO.h);d.addImage(LOGO.url,"PNG",M+4,M+4,LOGO.w*r,LOGO.h*r)}
+  drawLogo(d,M+4,M+4,26,26);
   d.setFont("times","bold");d.setTextColor(0);
   d.setFontSize(15);T("KJ's Educational Institutes",W/2,M+9,{align:"center"});
   T("TRINITY POLYTECHNIC, PUNE",W/2,M+16,{align:"center"});
@@ -1263,7 +1360,7 @@ function makeLP(L,ay,k){
  L.forEach((l,idx)=>{
   if(idx)d.addPage();
   d.setLineWidth(.25);d.setDrawColor(0);d.setTextColor(0);d.rect(10,7,187,39.5);
-  if(LOGO){const r=Math.min(24/LOGO.w,24/LOGO.h);d.addImage(LOGO.url,"PNG",15,10+(30-LOGO.h*r)/2,LOGO.w*r,LOGO.h*r)}
+  drawLogo(d,15,13,24,24);
   d.setFont("helvetica","bold");d.setFontSize(9.5);d.text("KJEI's",118,17,{align:"center"});
   d.setFontSize(21);d.text("TRINITY POLYTECHNIC, PUNE",118,26,{align:"center"});
   d.setFont("helvetica","normal");d.setFontSize(10);d.text("Sr. No. 25 &27, Near Bopdeo Ghat, Kondhawa Saswad Road Dist. Pune.",118,32.5,{align:"center"});
