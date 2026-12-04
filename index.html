@@ -126,7 +126,7 @@ iframe[title*="Netlify" i]{
   border-bottom:1px solid var(--bd);
 }
 .topbar-in{
-  max-width:1040px;
+  max-width:1080px;
   margin:0 auto;
   padding:10px 18px;
   display:flex;
@@ -181,10 +181,10 @@ iframe[title*="Netlify" i]{
   box-shadow:var(--shadow-sm);
 }
 
-main{width:100%;max-width:1040px;margin:0 auto;padding:22px 18px 36px;flex:1}
+main{width:100%;max-width:1080px;margin:0 auto;padding:22px 18px 36px;flex:1}
 h1{font-size:24px;font-weight:700;letter-spacing:-0.025em;margin:0 0 6px;color:var(--tx)}
 h2{font-size:16px;font-weight:700;letter-spacing:-0.015em;margin:0 0 12px;color:var(--tx);display:flex;align-items:center;gap:8px}
-.sub{color:var(--mu);margin:0 0 20px;font-size:14px;max-width:760px}
+.sub{color:var(--mu);margin:0 0 20px;font-size:14px;max-width:780px}
 
 .tabs{
   display:flex;
@@ -204,8 +204,8 @@ h2{font-size:16px;font-weight:700;letter-spacing:-0.015em;margin:0 0 12px;color:
   color:var(--mu);
   border:1px solid transparent;
   border-radius:10px;
-  padding:9px 14px;
-  font-size:13.5px;
+  padding:9px 13px;
+  font-size:13px;
   font-weight:600;
   transition:all .16s ease;
 }
@@ -249,7 +249,7 @@ h2{font-size:16px;font-weight:700;letter-spacing:-0.015em;margin:0 0 12px;color:
   box-shadow:var(--shadow-md);
   transition:border-color .15s ease;
 }
-.card.kunit, .card.kpr{
+.card.kunit, .card.kpr, .card.asn-unit{
   border-left:4px solid var(--ac);
 }
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
@@ -376,6 +376,56 @@ details[open] summary{margin-bottom:8px;color:var(--ac)}
   font-weight:500;
 }
 
+.asn-qbox{
+  border:1px solid var(--bd);
+  border-radius:10px;
+  padding:12px 14px;
+  background:var(--card-sub);
+  margin-bottom:10px;
+}
+.asn-qmeta{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
+  gap:8px;
+  margin-top:8px;
+}
+.asn-qmeta label{font-size:11.5px;color:var(--mu);margin-bottom:3px}
+.asn-qmeta input, .asn-qmeta select{padding:6px 8px;font-size:13px;border-radius:8px;background:var(--card)}
+.pill-badge{
+  display:inline-flex;
+  align-items:center;
+  padding:3px 9px;
+  border-radius:999px;
+  font-size:11.5px;
+  font-weight:600;
+  background:var(--ac-soft);
+  color:var(--ac);
+  border:1px solid var(--ac-border);
+}
+.cat-badge{
+  display:inline-flex;
+  align-items:center;
+  padding:3px 10px;
+  border-radius:999px;
+  font-size:11.5px;
+  font-weight:700;
+  letter-spacing:0.01em;
+}
+.cat-bright{background:rgba(14,165,233,0.12);color:#0369a1;border:1px solid rgba(14,165,233,0.32)}
+.cat-average{background:rgba(13,148,136,0.12);color:#0f766e;border:1px solid rgba(13,148,136,0.32)}
+.cat-weak{background:rgba(245,158,11,0.14);color:#b45309;border:1px solid rgba(245,158,11,0.34)}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .cat-bright{color:#38bdf8}
+  :root:not([data-theme="light"]) .cat-average{color:#2dd4bf}
+  :root:not([data-theme="light"]) .cat-weak{color:#fbbf24}
+}
+:root[data-theme="dark"] .cat-bright{color:#38bdf8}
+:root[data-theme="dark"] .cat-average{color:#2dd4bf}
+:root[data-theme="dark"] .cat-weak{color:#fbbf24}
+.filter-bar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.fbtn{background:var(--card-sub);color:var(--mu);border:1px solid var(--bd-strong);padding:6px 12px;font-size:12.5px;border-radius:999px;box-shadow:none}
+.fbtn.on{background:var(--ac);color:var(--act);border-color:transparent}
+
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--mu2);flex-shrink:0}
 .dot.ok{background:var(--good);box-shadow:0 0 0 3px rgba(5,150,105,0.2)}
 .dot.warn{background:#f59e0b;box-shadow:0 0 0 3px rgba(245,158,11,0.2)}
@@ -389,7 +439,7 @@ details[open] summary{margin-bottom:8px;color:var(--ac)}
 
 .site-footer{
   width:100%;
-  max-width:1040px;
+  max-width:1080px;
   margin:0 auto;
   padding:18px 18px 34px;
   border-top:1px solid var(--bd);
@@ -481,7 +531,7 @@ PSO2: Construction, Execution and Maintenance: execute civil engineering constru
 <div><label for="ayear">Academic year</label><input id="ayear" placeholder="2026-27"></div>
 <div><label for="kstaff">Course teacher name</label><input id="kstaff" placeholder="e.g. Ms P.V. Bhosale"></div>
 <div><label for="kdiv">Division (optional)</label><input id="kdiv" placeholder="e.g. A"></div>
-<div><label for="kabbr">Course abbreviation (optional, for K7)</label><input id="kabbr" placeholder="e.g. HWE"></div></div>
+<div><label for="kabbr">Course abbreviation (optional, for K7 &amp; Assignments)</label><input id="kabbr" placeholder="e.g. HWE"></div></div>
 <div id="customcourse" class="grid" style="display:none;margin-top:14px;padding-top:14px;border-top:1px solid var(--bd)">
 <div><label for="kcname">Course name (not in built-in list)</label><input id="kcname" placeholder="e.g. Advance Construction Techniques"></div>
 <div><label for="kcsem">Semester</label><select id="kcsem"><option value="1">Semester I (FYCE)</option><option value="2">Semester II (FYCE)</option><option value="3" selected>Semester III (SYCE)</option><option value="4">Semester IV (SYCE)</option><option value="5">Semester V (TYCE)</option><option value="6">Semester VI (TYCE)</option></select></div>
@@ -490,7 +540,7 @@ PSO2: Construction, Execution and Maintenance: execute civil engineering constru
   <img id="klogoprev" alt="KJEI Trinity Logo" style="width:42px;height:52px;border-radius:8px;border:1px solid var(--bd);object-fit:contain;background:#fff;padding:3px">
   <div style="flex:1;min-width:220px">
     <div style="font-weight:600;font-size:13px">Official KJEI’s Trinity Polytechnic Logo Embedded</div>
-    <div id="klogoinfo" class="hint" style="margin-top:2px">Automatically embedded on CO–PO–PSO Mapping and Lesson Plan PDFs.</div>
+    <div id="klogoinfo" class="hint" style="margin-top:2px">Automatically embedded on CO–PO–PSO Mapping, Lesson Plan, and Assignment PDFs.</div>
   </div>
   <details style="margin:0;padding:6px 12px">
     <summary style="font-size:12.5px;margin:0">Replace Logo (Optional)</summary>
@@ -545,6 +595,196 @@ PSO2: Construction, Execution and Maintenance: execute civil engineering constru
 <div class="hint">Leave the range blank to generate plans for every scheduled lecture in the semester.</div>
 <div class="row"><button id="lpgen">Generate Lesson Plans with AI</button><button id="lpdl" class="sec" disabled>Download Lesson Plans PDF</button></div><div id="lpmsg" class="note" style="margin-top:10px"></div></div>
 <div class="card"><h2>Review &amp; Edit Generated Plans</h2><div id="lpr"><span class="note">Generated lecture plans will appear here for review before downloading.</span></div></div>
+</div>
+
+<div id="p6" style="display:none">
+<h1>Unit-Wise Assignments &amp; Model Solutions</h1>
+<p class="sub">Generates print-ready unit assignments (minimum 5 syllabus questions per unit with CO, PO, PSO, Bloom’s level &amp; marks) in the official Trinity Polytechnic format, plus optional AI-generated model solutions.</p>
+
+<div class="card">
+  <h2>Assignment Settings &amp; Marks Distribution</h2>
+  <div class="grid">
+    <div>
+      <label for="asnmax">Maximum marks per assignment</label>
+      <input type="number" id="asnmax" value="10" min="5" max="100" step="1">
+      <div class="hint">Printed on header &amp; distributed across questions.</div>
+    </div>
+    <div>
+      <label for="asnqcnt">Questions per unit (minimum 5)</label>
+      <input type="number" id="asnqcnt" value="5" min="5" max="12">
+      <div class="hint">Minimum 5 questions per unit; add more anytime below.</div>
+    </div>
+    <div>
+      <label for="asndist">Marks distribution rule</label>
+      <select id="asndist">
+        <option value="equal">Equal distribution summing to Max Marks</option>
+        <option value="bloom">Bloom’s-weighted summing to Max Marks</option>
+      </select>
+      <div class="hint">Can also be edited manually per question.</div>
+    </div>
+    <div>
+      <label for="asnscope">Generate for units</label>
+      <select id="asnscope"><option value="all">All Units in Course Setup</option></select>
+      <div class="hint">Choose all units or regenerate a single unit.</div>
+    </div>
+  </div>
+
+  <details style="margin-top:14px">
+    <summary>Optional: Set Declaration, Submission &amp; Assessment Dates per Unit</summary>
+    <div class="hint" style="margin-bottom:8px">Leave any date blank to print dotted lines (…………) for handwriting after printing.</div>
+    <div id="asndates"></div>
+  </details>
+
+  <div class="row">
+    <button id="asngen">Generate Assignments with AI</button>
+    <button id="asnpdf" class="sec" disabled>Download Assignments PDF</button>
+    <button id="asnsolgen" class="sec" disabled>Generate Solutions with AI</button>
+    <button id="asnsolpdf" class="sec" disabled>Download Solutions PDF</button>
+  </div>
+  <div id="asnmsg" class="note" style="margin-top:10px"></div>
+</div>
+
+<div id="asnout">
+  <div class="card">
+    <h2>Review &amp; Edit Unit Assignments &amp; Solutions</h2>
+    <p class="note" style="margin-top:-4px;margin-bottom:12px">Edit any question, CO/PO/PSO mapping, Bloom’s level, marks, or model solution below. Use <b>+ Add Question</b> on any unit to add extra questions based on unit weightage.</p>
+    <div id="asnlist"><span class="note">Click <b>Generate Assignments with AI</b> above to create unit-wise assignments from your Step 1 syllabus.</span></div>
+  </div>
+</div>
+</div>
+
+<div id="p7" style="display:none">
+<h1>Differentiated Assignments (Bright, Average &amp; Weak Students)</h1>
+<p class="sub">Generates separate unit-wise assignments in the official Trinity Polytechnic format tailored to student learning levels — <b>Bright</b> (moderate/average difficulty), <b>Average</b> (lower difficulty), and <b>Weak</b> (very simple &amp; easy to understand) — with <b>model solutions generated automatically</b>.</p>
+
+<div class="card">
+  <h2>Differentiated Assignment Settings</h2>
+  <div class="grid">
+    <div>
+      <label for="difcat">Student groups to generate</label>
+      <select id="difcat">
+        <option value="all">All 3 Groups (Bright + Average + Weak)</option>
+        <option value="bright">Bright Students Only (Average Difficulty)</option>
+        <option value="average">Average Students Only (Lower Difficulty)</option>
+        <option value="weak">Weak Students Only (Very Simple &amp; Easy)</option>
+      </select>
+      <div class="hint">Header prints “ASSIGNMENT FOR BRIGHT / AVERAGE / WEAK STUDENTS”.</div>
+    </div>
+    <div>
+      <label for="difmax">Maximum marks per assignment</label>
+      <input type="number" id="difmax" value="10" min="5" max="100" step="1">
+      <div class="hint">Distributed across each unit’s questions.</div>
+    </div>
+    <div>
+      <label for="difqcnt">Questions per unit (minimum 5)</label>
+      <input type="number" id="difqcnt" value="5" min="5" max="12">
+      <div class="hint">Minimum 5 syllabus questions per unit &amp; group.</div>
+    </div>
+    <div>
+      <label for="difdist">Marks distribution rule</label>
+      <select id="difdist">
+        <option value="equal">Equal distribution summing to Max Marks</option>
+        <option value="bloom">Bloom’s-weighted summing to Max Marks</option>
+      </select>
+      <div class="hint">Editable per question after generation.</div>
+    </div>
+    <div>
+      <label for="difscope">Generate for units</label>
+      <select id="difscope"><option value="all">All Units in Course Setup</option></select>
+      <div class="hint">Generate all units or a single unit.</div>
+    </div>
+  </div>
+
+  <details style="margin-top:14px">
+    <summary>Optional: Set Declaration, Submission &amp; Assessment Dates per Unit</summary>
+    <div class="hint" style="margin-bottom:8px">Shared with Step 6 dates. Leave blank to print dotted lines (…………) for handwriting after printing.</div>
+    <div id="difdates"></div>
+  </details>
+
+  <div class="row">
+    <button id="difgen">Generate Assignments &amp; Solutions with AI</button>
+    <button id="difpdf" class="sec" disabled>Download All Assignments PDF</button>
+    <button id="difsolpdf" class="sec" disabled>Download All Solutions PDF</button>
+    <button id="difsolregen" class="sec" disabled>Regenerate Solutions</button>
+  </div>
+  <div class="row" id="difcatdl" style="display:none;margin-top:8px;padding-top:10px;border-top:1px dashed var(--bd)">
+    <span class="note" style="font-weight:600">Download by group:</span>
+    <button type="button" class="sec dif-dl-one" data-cat="bright" data-kind="asn" style="padding:6px 11px;font-size:12px">Bright Assignments PDF</button>
+    <button type="button" class="sec dif-dl-one" data-cat="bright" data-kind="sol" style="padding:6px 11px;font-size:12px">Bright Solutions PDF</button>
+    <button type="button" class="sec dif-dl-one" data-cat="average" data-kind="asn" style="padding:6px 11px;font-size:12px">Average Assignments PDF</button>
+    <button type="button" class="sec dif-dl-one" data-cat="average" data-kind="sol" style="padding:6px 11px;font-size:12px">Average Solutions PDF</button>
+    <button type="button" class="sec dif-dl-one" data-cat="weak" data-kind="asn" style="padding:6px 11px;font-size:12px">Weak Assignments PDF</button>
+    <button type="button" class="sec dif-dl-one" data-cat="weak" data-kind="sol" style="padding:6px 11px;font-size:12px">Weak Solutions PDF</button>
+  </div>
+  <div id="difmsg" class="note" style="margin-top:10px"></div>
+</div>
+
+<div id="difout">
+  <div class="card">
+    <h2>Review &amp; Edit Differentiated Assignments &amp; Auto-Generated Solutions</h2>
+    <p class="note" style="margin-top:-4px;margin-bottom:10px">Every assignment automatically includes its model solutions below each question. You can edit any question, mapping, marks, or solution before downloading the PDF.</p>
+    <div class="filter-bar" id="diffilter">
+      <button type="button" class="fbtn on" data-f="all">Show All Groups</button>
+      <button type="button" class="fbtn" data-f="bright">Bright Students (Average Difficulty)</button>
+      <button type="button" class="fbtn" data-f="average">Average Students (Lower Difficulty)</button>
+      <button type="button" class="fbtn" data-f="weak">Weak Students (Very Simple)</button>
+    </div>
+    <div id="diflist"><span class="note">Click <b>Generate Assignments &amp; Solutions with AI</b> above to generate unit-wise assignments and solutions for Bright, Average, and Weak students.</span></div>
+  </div>
+</div>
+</div>
+
+<div id="p8" style="display:none">
+<h1>Unit-Wise Class Tests (10 Marks Each) &amp; Solutions</h1>
+<p class="sub">Generates a print-ready 10-mark Class Test for each unit strictly from that unit’s syllabus — <b>Q.1 (2M), Q.2 (2M), Q.3 (2M), and Q.4 (4M)</b> — formatted in the official Trinity Polytechnic question paper template with <b>auto-generated model solutions</b>.</p>
+
+<div class="card">
+  <h2>Class Test Paper Settings</h2>
+  <div class="grid">
+    <div>
+      <label for="ctdept">Department name</label>
+      <input id="ctdept" value="Department of Civil Engineering" placeholder="Department of Civil Engineering">
+      <div class="hint">Printed below the Trinity Polytechnic masthead.</div>
+    </div>
+    <div>
+      <label for="ctprog">Program / Class label (optional)</label>
+      <input id="ctprog" placeholder="Auto (e.g. CE or CE-A)">
+      <div class="hint">Leave blank to auto-fill from Course Setup division.</div>
+    </div>
+    <div>
+      <label for="ctdur">Test duration</label>
+      <input id="ctdur" value="00:30 Hrs" placeholder="00:30 Hrs">
+      <div class="hint">Default: 00:30 Hrs (10 Marks total: 2+2+2+4).</div>
+    </div>
+    <div>
+      <label for="ctscope">Generate for units</label>
+      <select id="ctscope"><option value="all">All Units in Course Setup</option></select>
+      <div class="hint">Generate all unit tests at once or a single unit.</div>
+    </div>
+  </div>
+
+  <details style="margin-top:14px">
+    <summary>Optional: Set Test Date &amp; Time per Unit</summary>
+    <div class="hint" style="margin-bottom:8px">Leave blank to print clean blank lines for filling in later.</div>
+    <div id="ctdates"></div>
+  </details>
+
+  <div class="row">
+    <button id="ctgen">Generate Class Tests &amp; Solutions with AI</button>
+    <button id="ctpdf" class="sec" disabled>Download All Class Tests PDF</button>
+    <button id="ctsolpdf" class="sec" disabled>Download All Solutions PDF</button>
+    <button id="ctsolregen" class="sec" disabled>Regenerate Solutions</button>
+  </div>
+  <div id="ctmsg" class="note" style="margin-top:10px"></div>
+</div>
+
+<div id="ctout">
+  <div class="card">
+    <h2>Review &amp; Edit Unit Class Tests &amp; Model Solutions</h2>
+    <p class="note" style="margin-top:-4px;margin-bottom:12px">Each unit test follows the exact <b>3 × 2M + 1 × 4M = 10 Marks</b> pattern strictly from that unit’s syllabus. Edit any question or model solution below, or download individual unit PDFs.</p>
+    <div id="ctlist"><span class="note">Click <b>Generate Class Tests &amp; Solutions with AI</b> above to create 10-mark unit class tests and model solutions from your Step 1 syllabus.</span></div>
+  </div>
+</div>
 </div>
 </main>
 
@@ -634,7 +874,7 @@ function syncLogoPreview(){
  const img=$("klogoprev"),info=$("klogoinfo");
  if(LOGO&&LOGO.url){
   img.src=LOGO.url;
-  info.textContent=LOGO.custom?"Custom replacement logo active (saved in browser).":"Automatically embedded on CO–PO–PSO Mapping and Lesson Plan PDFs.";
+  info.textContent=LOGO.custom?"Custom replacement logo active (saved in browser).":"Automatically embedded on CO–PO–PSO Mapping, Lesson Plan, and Assignment PDFs.";
  }
 }
 function drawLogo(d,x,y,boxW,boxH){
@@ -1033,7 +1273,7 @@ function parseUnit(t,no){
  if(it.length<=1){const s=t.replace(/\n/g," "),ms=[...s.matchAll(/(?:^|\s)(\d{1,2})\.(\d{1,2})\s+(?=[A-Z(])/g)];
   if(ms.length>=2){it.length=0;ms.forEach((m,i)=>{const a=m.index+m[0].length,b=i+1<ms.length?ms[i+1].index:s.length;it.push({n:+m[2],t:s.slice(a,b).trim()})})}}
  return it.filter(x=>x.t).map((x,k)=>{const n=x.n==null?k+1:x.n;return{tlo:`TLO ${no}.${n}`,title:`${no}.${n} ${x.t}`,w:Math.max(x.t.length,25)}})}
-function renumber(){document.querySelectorAll(".kunit").forEach((c,i)=>{c.querySelector(".uh").textContent=`Unit ${i+1} (CO${i+1})`;c.querySelector(".us").dispatchEvent(new Event("input"))});renderGrid()}
+function renumber(){document.querySelectorAll(".kunit").forEach((c,i)=>{c.querySelector(".uh").textContent=`Unit ${i+1} (CO${i+1})`;c.querySelector(".us").dispatchEvent(new Event("input"))});renderGrid();syncAsnUnitControls()}
 function addUnit(){
  if(document.querySelectorAll(".kunit").length>=6){$("kmsg").textContent="Maximum 6 units (CO1 to CO6).";return}
  const c=document.createElement("div");c.className="card kunit";
@@ -1443,7 +1683,1524 @@ function parseTlo(t){const o={};t=(t||"").replace(/\r/g,"");
  if(inl.length>=2){inl.forEach(m=>o[m[1]]=m[2].trim());return o}
  let last=null;t.split("\n").map(x=>x.trim()).filter(Boolean).forEach(l=>{const m=l.match(/^(?:TLO\s*)?(\d{1,2}\.\d{1,2})\s*[:.)\-–]*\s*(.*)$/i);if(m){last=m[1];o[last]=m[2].trim()}else if(last)o[last]+=" "+l});return o}
 
-const STEPS=[["p2","1. Course Setup"],["p1","2. CO-PO-PSO Mapping"],["p5","3. K1 & K2 Plans"],["p4","4. Lesson Plans"],["p3","5. K7 Test Analysis"]];
+/* ---------- Unit-Wise Assignments & Solutions ---------- */
+let ASN=[];
+const ASN_DATES={};
+const BLOOM_OPTS=["1 (Remember)","2 (Understand)","3 (Apply)","4 (Analyze)","5 (Evaluate)","6 (Create)"];
+
+function normBloom(b){
+ const s=String(b||"").toLowerCase();
+ if(s.includes("6")||s.includes("cre"))return"6 (Create)";
+ if(s.includes("5")||s.includes("eval"))return"5 (Evaluate)";
+ if(s.includes("4")||s.includes("ana"))return"4 (Analyze)";
+ if(s.includes("3")||s.includes("app"))return"3 (Apply)";
+ if(s.includes("2")||s.includes("und"))return"2 (Understand)";
+ return"1 (Remember)";
+}
+function bloomWeight(b){
+ const n=parseInt(normBloom(b),10)||2;
+ return[0,1,1.5,2,2.5,3,3][n]||1.5;
+}
+function distributeMarks(qs,maxMarks,mode){
+ const M=Math.max(1,+maxMarks||10),n=qs.length;
+ if(!n)return;
+ if(mode==="bloom"){
+  const ws=qs.map(q=>bloomWeight(q.bloom));
+  const sumW=ws.reduce((a,b)=>a+b,0)||n;
+  const raw=ws.map(w=>w/sumW*M);
+  const step=M>=n?1:0.5;
+  const arr=raw.map(v=>Math.max(step,Math.round(v/step)*step));
+  let cur=Number(arr.reduce((a,b)=>a+b,0).toFixed(2));
+  let guard=0;
+  while(Math.abs(cur-M)>=step/2&&guard<200){
+   guard++;
+   if(cur<M){
+    let best=0,diff=-1e9;
+    arr.forEach((v,i)=>{if(raw[i]-v>diff){diff=raw[i]-v;best=i}});
+    arr[best]=Number((arr[best]+step).toFixed(2));
+   }else{
+    let best=-1,diff=1e9;
+    arr.forEach((v,i)=>{if(v>step&&raw[i]-v<diff){diff=raw[i]-v;best=i}});
+    if(best<0)break;
+    arr[best]=Number((arr[best]-step).toFixed(2));
+   }
+   cur=Number(arr.reduce((a,b)=>a+b,0).toFixed(2));
+  }
+  qs.forEach((q,i)=>q.marks=arr[i]);
+ }else{
+  const step=M>=n?1:0.5;
+  const units=Math.round(M/step);
+  const base=Math.floor(units/n);
+  const rem=units-base*n;
+  qs.forEach((q,i)=>{
+   const u=base+(i>=n-rem?1:0);
+   q.marks=Number(Math.max(step,u*step).toFixed(2));
+  });
+ }
+}
+function syncAsnUnitControls(){
+ const U=readUnits().U;
+ ["asnscope","difscope"].forEach(sid=>{
+  const sel=$(sid);
+  if(sel){
+   const prev=sel.value;
+   sel.innerHTML='<option value="all">All Units in Course Setup ('+U.length+' units)</option>'+U.map(u=>`<option value="${u.no}">Unit ${u.no}: ${esc2(u.title||"Untitled")}</option>`).join("");
+   if([...sel.options].some(o=>o.value===prev))sel.value=prev;
+  }
+ });
+ const renderDateBox=boxId=>{
+  const dbox=$(boxId);
+  if(!dbox)return;
+  dbox.innerHTML=U.map(u=>{
+   const dt=ASN_DATES[u.no]||{};
+   return `<div class="grid" style="grid-template-columns:1.2fr 1fr 1fr 1fr;gap:8px;align-items:end;margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid var(--bd)">
+    <div style="font-weight:600;font-size:13px;padding-bottom:8px">Unit ${p2(u.no)}: ${esc2(u.title||"Untitled")}</div>
+    <div><label style="font-size:11.5px">Declaration Date</label><input type="date" class="asndt" data-u="${u.no}" data-f="decl" value="${esc2(dt.decl||"")}"></div>
+    <div><label style="font-size:11.5px">Submission Date</label><input type="date" class="asndt" data-u="${u.no}" data-f="sub" value="${esc2(dt.sub||"")}"></div>
+    <div><label style="font-size:11.5px">Assessment Date</label><input type="date" class="asndt" data-u="${u.no}" data-f="ass" value="${esc2(dt.ass||"")}"></div>
+   </div>`;
+  }).join("");
+  dbox.querySelectorAll(".asndt").forEach(inp=>{
+   inp.onchange=()=>{
+    const u=+inp.dataset.u;
+    ASN_DATES[u]=ASN_DATES[u]||{};
+    ASN_DATES[u][inp.dataset.f]=inp.value;
+    syncAsnUnitControls();
+    saveDraft();
+   };
+  });
+ };
+ renderDateBox("asndates");
+ renderDateBox("difdates");
+ const ctsel=$("ctscope");
+ if(ctsel){
+  const prev=ctsel.value;
+  ctsel.innerHTML='<option value="all">All Units in Course Setup ('+U.length+' units)</option>'+U.map(u=>`<option value="${u.no}">Unit ${u.no}: ${esc2(u.title||"Untitled")}</option>`).join("");
+  if([...ctsel.options].some(o=>o.value===prev))ctsel.value=prev;
+ }
+ const ctdbox=$("ctdates");
+ if(ctdbox){
+  ctdbox.innerHTML=U.map(u=>{
+   const dt=CT_DATES[u.no]||{};
+   return `<div class="grid" style="grid-template-columns:1.3fr 1fr 1fr;gap:8px;align-items:end;margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid var(--bd)">
+    <div style="font-weight:600;font-size:13px;padding-bottom:8px">Class Test ${u.no} · Unit ${u.no}: ${esc2(u.title||"Untitled")}</div>
+    <div><label style="font-size:11.5px">Test Date</label><input type="date" class="ctdt" data-u="${u.no}" data-f="date" value="${esc2(dt.date||"")}"></div>
+    <div><label style="font-size:11.5px">Time (e.g. 10:30 AM - 11:00 AM)</label><input type="text" class="ctdt" data-u="${u.no}" data-f="time" placeholder="e.g. 10:30 AM - 11:00 AM" value="${esc2(dt.time||"")}"></div>
+   </div>`;
+  }).join("");
+  ctdbox.querySelectorAll(".ctdt").forEach(inp=>{
+   inp.oninput=inp.onchange=()=>{
+    const u=+inp.dataset.u;
+    CT_DATES[u]=CT_DATES[u]||{};
+    CT_DATES[u][inp.dataset.f]=inp.value;
+    saveDraft();
+   };
+  });
+ }
+}
+function fmtDateOrDots(ymdStr,dots){
+ if(!ymdStr)return dots;
+ return fd(pd(ymdStr));
+}
+function fallbackAssignmentQs(u,qCnt,maxMarks,mode){
+ const topics=u.rows.map(r=>topicOnly(r.title));
+ const templates=[
+  t=>`Define key technical terms related to ${t} and state its primary objectives.`,
+  t=>`Explain in detail the working principles and significance of ${t}.`,
+  t=>`Classify and describe the major factors influencing ${t} in civil engineering practice.`,
+  t=>`Compare standard methods and field procedures used for ${t}.`,
+  t=>`Apply standard engineering principles to solve a practical field problem involving ${t}.`,
+  t=>`Discuss safety, quality control, and standard code provisions applicable to ${t}.`
+ ];
+ const blooms=["1 (Remember)","2 (Understand)","2 (Understand)","2 (Understand)","3 (Apply)","3 (Apply)"];
+ const pos=["PO1","PO1","PO2","PO4","PO3","PO5"];
+ const qs=[];
+ for(let i=0;i<qCnt;i++){
+  const tp=topics[i%topics.length]||u.title;
+  qs.push({
+   qno:i+1,
+   text:templates[i%templates.length](tp),
+   co:"CO"+u.no,
+   po:pos[i%pos.length],
+   pso:"1",
+   bloom:blooms[i%blooms.length],
+   marks:2,
+   solution:""
+  });
+ }
+ distributeMarks(qs,maxMarks,mode);
+ return qs;
+}
+function renderASN(){
+ const box=$("asnlist");
+ if(!ASN||!ASN.length){
+  box.innerHTML='<span class="note">Click <b>Generate Assignments with AI</b> above to create unit-wise assignments from your Step 1 syllabus.</span>';
+  $("asnpdf").disabled=true;
+  $("asnsolgen").disabled=true;
+  $("asnsolpdf").disabled=true;
+  return;
+ }
+ $("asnpdf").disabled=false;
+ $("asnsolgen").disabled=false;
+ const hasAnySol=ASN.some(a=>a.qs.some(q=>q.solution&&q.solution.trim()));
+ $("asnsolpdf").disabled=!hasAnySol;
+ const psoCount=Math.max(2,lines($("psos").value,/^PSO\s*\d+\s*[:.)\-–]*\s*/i).length);
+ const psoOpts=Array.from({length:psoCount},(_,i)=>String(i+1));
+ box.innerHTML=ASN.map((a,ai)=>{
+  const sumM=Number(a.qs.reduce((s,q)=>s+(+q.marks||0),0).toFixed(2));
+  const warnCnt=a.qs.length<5?` · <span style="color:var(--err)">Minimum 5 questions recommended</span>`:"";
+  return `<div class="card asn-unit" style="margin-bottom:14px">
+   <div class="row" style="justify-content:space-between;margin:0 0 10px">
+    <div>
+     <b style="font-size:15.5px;color:var(--ac)">ASSIGNMENT NO- ${p2(a.no)} · Unit NO- ${p2(a.no)} - ${esc2(a.title)}</b>
+     <div class="hint" style="margin-top:3px">Questions: <b>${a.qs.length}</b> · Total Question Marks: <b>${sumM}</b> (Assignment Max Marks: <b>${a.maxMarks}</b>)${warnCnt}</div>
+    </div>
+    <div class="row" style="margin:0">
+     <button type="button" class="sec asn-redist" data-ai="${ai}" style="padding:6px 11px;font-size:12px">Auto-Balance Marks</button>
+     <button type="button" class="sec asn-addq" data-ai="${ai}" style="padding:6px 11px;font-size:12px">+ Add Question</button>
+    </div>
+   </div>
+   ${a.qs.map((q,qi)=>`<div class="asn-qbox">
+    <div class="row" style="justify-content:space-between;margin:0 0 6px">
+     <span class="pill-badge">Question ${qi+1}</span>
+     <button type="button" class="sec asn-delq" data-ai="${ai}" data-qi="${qi}" style="padding:3px 9px;font-size:12px">Remove</button>
+    </div>
+    <textarea class="asn-qt" data-ai="${ai}" data-qi="${qi}" rows="2" style="min-height:52px">${esc2(q.text)}</textarea>
+    <div class="asn-qmeta">
+     <div><label>CO</label><select class="asn-qf" data-ai="${ai}" data-qi="${qi}" data-f="co">${[1,2,3,4,5,6].map(n=>`<option value="CO${n}"${q.co==="CO"+n?" selected":""}>CO${n}</option>`).join("")}</select></div>
+     <div><label>PO</label><select class="asn-qf" data-ai="${ai}" data-qi="${qi}" data-f="po">${PO.map(p=>`<option value="${p[0]}"${q.po===p[0]?" selected":""}>${p[0]}</option>`).join("")}</select></div>
+     <div><label>PSO</label><select class="asn-qf" data-ai="${ai}" data-qi="${qi}" data-f="pso">${psoOpts.map(v=>`<option value="${v}"${String(q.pso)===v?" selected":""}>${v}</option>`).join("")}</select></div>
+     <div><label>Bloom’s Level</label><select class="asn-qf" data-ai="${ai}" data-qi="${qi}" data-f="bloom">${BLOOM_OPTS.map(b=>`<option value="${b}"${q.bloom===b?" selected":""}>${b}</option>`).join("")}</select></div>
+     <div><label>Marks</label><input type="number" step="0.5" min="0.5" class="asn-qf" data-ai="${ai}" data-qi="${qi}" data-f="marks" value="${q.marks}"></div>
+    </div>
+    ${q.solution?`<div style="margin-top:8px"><label style="font-size:12px;color:var(--good)">Model Solution (Editable)</label><textarea class="asn-solt" data-ai="${ai}" data-qi="${qi}" rows="3" style="min-height:68px">${esc2(q.solution)}</textarea></div>`:""}
+   </div>`).join("")}
+  </div>`;
+ }).join("");
+}
+$("asnlist").oninput=e=>{
+ const t=e.target;
+ if(t.classList.contains("asn-qt")){ASN[+t.dataset.ai].qs[+t.dataset.qi].text=t.value;saveDraft()}
+ else if(t.classList.contains("asn-solt")){ASN[+t.dataset.ai].qs[+t.dataset.qi].solution=t.value;saveDraft()}
+ else if(t.classList.contains("asn-qf")){
+  const a=ASN[+t.dataset.ai],q=a.qs[+t.dataset.qi],f=t.dataset.f;
+  q[f]=f==="marks"?(+t.value||0):t.value;
+  saveDraft();
+ }
+};
+$("asnlist").onchange=e=>{
+ const t=e.target;
+ if(t.classList.contains("asn-qf")){renderASN();saveDraft()}
+};
+$("asnlist").onclick=e=>{
+ const b=e.target.closest("button");if(!b)return;
+ if(b.classList.contains("asn-addq")){
+  const a=ASN[+b.dataset.ai];
+  a.qs.push({qno:a.qs.length+1,text:"",co:"CO"+a.no,po:"PO2",pso:"1",bloom:"2 (Understand)",marks:2,solution:""});
+  renderASN();saveDraft();
+ }else if(b.classList.contains("asn-delq")){
+  const a=ASN[+b.dataset.ai];
+  if(a.qs.length<=1)return;
+  a.qs.splice(+b.dataset.qi,1);
+  a.qs.forEach((q,idx)=>q.qno=idx+1);
+  renderASN();saveDraft();
+ }else if(b.classList.contains("asn-redist")){
+  const a=ASN[+b.dataset.ai];
+  a.maxMarks=Math.max(1,+$("asnmax").value||a.maxMarks||10);
+  distributeMarks(a.qs,a.maxMarks,$("asndist").value);
+  renderASN();saveDraft();
+ }
+};
+
+$("asngen").onclick=async()=>{
+ const m=$("asnmsg"),k=kcourse();m.textContent="";
+ if(!k){m.textContent="Please enter the course code (and course name if custom) in Step 1 first.";return}
+ const{U,bad}=readUnits();if(bad){m.textContent="Step 1 (Course Setup) - "+bad;return}
+ const maxMarks=Math.max(1,+$("asnmax").value||10);
+ const qCnt=Math.max(5,Math.min(12,+$("asnqcnt").value||5));
+ $("asnqcnt").value=qCnt;
+ const distMode=$("asndist").value;
+ const scope=$("asnscope").value;
+ const targetUnits=scope==="all"?U:U.filter(u=>String(u.no)===scope);
+ const psos=lines($("psos").value,/^PSO\s*\d+\s*[:.)\-–]*\s*/i);
+ const psoDesc=psos.map((p,i)=>`PSO${i+1}: ${p}`).join("\n")||"PSO1: Core civil engineering design & planning\nPSO2: Construction execution & maintenance";
+ const poDesc=PO.map(p=>`${p[0]} - ${p[1]}: ${p[2]}`).join("\n");
+
+ $("asngen").disabled=true;
+ const generated=[];let usedEngine="";
+ try{
+  for(let idx=0;idx<targetUnits.length;idx++){
+   const u=targetUnits[idx];
+   if(idx>0)await sleep(1000);
+   m.textContent=`Generating Assignment ${p2(u.no)} (${u.title})… ${idx+1} of ${targetUnits.length}`;
+   const syllabusTxt=u.rows.map(r=>`${r.title}${u.tlos&&u.tlos[tkey(r.tlo)]?" ("+u.tlos[tkey(r.tlo)]+")":""}`).join("\n");
+   const prompt=`You are an experienced MSBTE diploma engineering faculty member at Trinity Polytechnic, Pune.
+Create an academic assignment for:
+Course: ${k.name} (${k.code}), Semester ${ROM[k.sem-1]}
+Unit ${u.no}: ${u.title}
+Unit Course Outcome (CO${u.no}): ${u.costmt||"Apply concepts of "+u.title}
+
+SYLLABUS TOPICS OF UNIT ${u.no}:
+${syllabusTxt}
+
+PROGRAM OUTCOMES:
+${poDesc}
+
+DEPARTMENTAL PSOs:
+${psoDesc}
+
+TASK:
+Generate exactly ${qCnt} well-structured MSBTE diploma exam-style assignment questions strictly covering the syllabus topics of Unit ${u.no} above.
+Rules:
+1. Cover all major sub-topics of Unit ${u.no} proportionally.
+2. Include a balanced mix of Bloom's taxonomy levels: "1 (Remember)", "2 (Understand)", "3 (Apply)", "4 (Analyze)".
+3. Map each question accurately to:
+   - "co": "CO${u.no}"
+   - "po": one primary PO from "PO1" to "PO7" matching the question's cognitive demand
+   - "pso": "1" or "2" (just the PSO number string, up to ${Math.max(1,psos.length)})
+   - "bloom": exact label like "1 (Remember)", "2 (Understand)", "3 (Apply)", or "4 (Analyze)"
+4. Keep questions clear, unambiguous, and diploma-appropriate.
+Reply with ONLY a JSON array of ${qCnt} objects like:
+[{"qno":1,"text":"Define Traffic Engineering and outline its main objects and scope.","co":"CO${u.no}","po":"PO1","pso":"1","bloom":"1 (Remember)"}]`;
+
+   let res=await askAI(prompt,"default"),arr=res&&res.data?extractArray(res.data):null;
+   if(res&&res.by)usedEngine=res.by;
+   if(!arr||arr.length<5){
+    await sleep(2000);
+    res=await askAI(prompt,"default");
+    arr=res&&res.data?extractArray(res.data):null;
+    if(res&&res.by)usedEngine=res.by;
+   }
+   let qs=[];
+   if(arr&&arr.length){
+    qs=arr.slice(0,Math.max(qCnt,arr.length)).map((it,qi)=>({
+     qno:qi+1,
+     text:String(it.text||it.question||"").trim(),
+     co:/^CO[1-6]$/i.test(String(it.co||"").trim())?String(it.co).trim().toUpperCase():"CO"+u.no,
+     po:/^PO[1-7]$/i.test(String(it.po||"").trim())?String(it.po).trim().toUpperCase():"PO1",
+     pso:String(it.pso||"1").replace(/[^0-9]/g,"")||"1",
+     bloom:normBloom(it.bloom),
+     marks:2,
+     solution:""
+    })).filter(q=>q.text);
+   }
+   if(qs.length<5){
+    qs=fallbackAssignmentQs(u,qCnt,maxMarks,distMode);
+   }else{
+    distributeMarks(qs,maxMarks,distMode);
+   }
+   generated.push({no:u.no,title:u.title,maxMarks,qs});
+  }
+  if(scope==="all"){
+   ASN=generated;
+  }else{
+   const byNo=new Map(ASN.map(a=>[a.no,a]));
+   generated.forEach(g=>byNo.set(g.no,g));
+   ASN=[...byNo.values()].sort((a,b)=>a.no-b.no);
+  }
+  renderASN();saveDraft();
+  m.textContent=`Generated ${generated.length} unit assignment(s) (${qCnt} questions each)${usedEngine?" via "+usedEngine:""}. Review/edit below, download the PDF, or generate model solutions.`;
+ }catch(e){
+  m.textContent="Could not finish generating assignments. Please try again.";
+ }finally{
+  $("asngen").disabled=false;
+ }
+};
+
+$("asnsolgen").onclick=async()=>{
+ const m=$("asnmsg"),k=kcourse();
+ if(!k||!ASN.length){m.textContent="Generate the unit assignments first.";return}
+ $("asnsolgen").disabled=true;$("asngen").disabled=true;
+ let usedEngine="";
+ try{
+  for(let ai=0;ai<ASN.length;ai++){
+   const a=ASN[ai];
+   if(ai>0)await sleep(1000);
+   m.textContent=`Generating model solutions for Assignment ${p2(a.no)} (${a.title})… ${ai+1} of ${ASN.length}`;
+   const qList=a.qs.map((q,i)=>`Q${i+1} (${q.marks} Marks, ${q.bloom}): ${q.text}`).join("\n");
+   const prompt=`You are an experienced MSBTE diploma engineering teacher at Trinity Polytechnic, Pune.
+Course: ${k.name} (${k.code}), Semester ${ROM[k.sem-1]}, Unit ${a.no}: ${a.title}.
+Write clear, accurate, MSBTE diploma exam-ready model answers/solutions for each assignment question below.
+Guidelines:
+- Match the depth to the allocated marks (for 2 marks: 3-4 crisp bullet points or clear definition + formula; for 3-5 marks: structured points, steps, or worked explanation).
+- Keep language simple, technical, and easy for diploma students to study and print.
+- Use plain ASCII punctuation (no markdown bold asterisks ** or # headers; use numbered points 1., 2., 3. and clean line breaks).
+QUESTIONS:
+${qList}
+
+Reply with ONLY a JSON array of objects, one per question, like:
+[{"qno":1,"solution":"1. Definition: ...\\n2. Key Points: ..."}]`;
+
+   let res=await askAI(prompt,"default"),arr=res&&res.data?extractArray(res.data):null;
+   if(res&&res.by)usedEngine=res.by;
+   if(!arr){
+    await sleep(2000);
+    res=await askAI(prompt,"default");
+    arr=res&&res.data?extractArray(res.data):null;
+    if(res&&res.by)usedEngine=res.by;
+   }
+   a.qs.forEach((q,qi)=>{
+    const hit=arr&&(arr.find(x=>+x.qno===qi+1)||arr[qi]);
+    const sol=hit&&typeof hit.solution==="string"?hit.solution.trim():"";
+    q.solution=sol||`Model Answer for Q${qi+1} (${q.text}):\n1. Concept & Definition: State the core technical definition and principle from Unit ${a.no} (${a.title}).\n2. Key Technical Points: Explain the classification, governing factors, or standard procedure as per MSBTE curriculum.`;
+   });
+  }
+  renderASN();saveDraft();
+  m.textContent=`Model solutions generated for all ${ASN.length} unit(s)${usedEngine?" via "+usedEngine:""}. Review/edit below or download the Solutions PDF.`;
+ }catch(e){
+  m.textContent="Could not finish generating solutions. Please try again.";
+ }finally{
+  $("asnsolgen").disabled=false;$("asngen").disabled=false;
+ }
+};
+
+/* ---------- Assignment PDF (Exact Match to Assignment format.xlsx) ---------- */
+function makeAssignPDF(list,k){
+ const d=new window.jspdf.jsPDF({unit:"mm",format:"a4",orientation:"p"}),M=12,W=210,PH=297,CW=W-2*M;
+ const abbr=$("kabbr").value.trim();
+ const subjStr=abbr?`${abbr} ${k.code}`:`${k.name} (${k.code})`;
+ const staff=$("kstaff").value.trim();
+ const fit=(t,w,sz)=>{t=san(t);d.setFontSize(sz);while(d.getTextWidth(t)>w-2&&sz>7){sz-=.5;d.setFontSize(sz)}return t};
+ const ct=(t,x,yy,w,h,sz,b,al)=>{
+  d.setFont("times",b?"bold":"normal");d.setFontSize(sz);
+  const L=d.splitTextToSize(san(t),w-2.4),lh=sz*.3528*1.18,ty=yy+(h-L.length*lh)/2+lh*.78;
+  d.text(L,al==="l"?x+1.4:x+w/2,ty,{align:al==="l"?"left":"center"});
+ };
+ const nl=(t,w,sz)=>{d.setFont("times","normal");d.setFontSize(sz);return d.splitTextToSize(san(t),w-2.4).length};
+ // Exact columns from Assignment format.xlsx: Q.No (16) + Statement (92) + CO (12) + PO (12) + PSO (12) + Blooms (28) + Marks (14) = 186mm
+ const cw=[16,92,12,12,12,28,14],X=[M];cw.forEach(w=>X.push(X[X.length-1]+w));
+
+ list.forEach((a,idx)=>{
+  if(idx)d.addPage();
+  const dt=ASN_DATES[a.no]||{};
+  const drawHeader=(cont)=>{
+   let y=M;
+   drawLogo(d,M+2,y,22,26);
+   d.setTextColor(0);
+   d.setFont("times","normal");d.setFontSize(11);d.text("KJEI's",116,y+6,{align:"center"});
+   d.setFont("times","bold");d.setFontSize(19);d.text("TRINITY POLYTECHNIC, PUNE",116,y+14,{align:"center"});
+   d.setFont("times","normal");d.setFontSize(10.5);d.text("Sr. No. 25 &27, Near Bopdeo Ghat, Kondhawa Saswad Road , Dist. Pune.",116,y+20.5,{align:"center"});
+   y+=27;
+   d.setLineWidth(.35);d.setDrawColor(0);d.line(M,y,W-M,y);
+   y+=6.5;
+   d.setFont("times","bold");d.setFontSize(11.5);
+   const rightTxt=`Name of Faculty: ${san(staff)}`;
+   const rw=d.getTextWidth(rightTxt);
+   const leftMax=CW-rw-6;
+   d.text(fit(`Name of Subject & Code: ${subjStr}`,leftMax,11.5),M,y);
+   d.setFontSize(11.5);
+   d.text(rightTxt,W-M,y,{align:"right"});
+   y+=8.5;
+   if(a.banner){
+    d.setFillColor(232,240,254);d.setDrawColor(148,163,184);d.setLineWidth(.25);
+    d.rect(M,y-4.5,CW,6.8,"FD");
+    d.setFont("times","bold");d.setFontSize(11.5);d.setTextColor(15,23,42);
+    d.text(san(a.banner).toUpperCase(),W/2,y,{align:"center"});
+    d.setTextColor(0);d.setDrawColor(0);
+    y+=7.5;
+   }
+   d.setFont("times","bold");d.setFontSize(15);
+   const atitle=`ASSIGNMENT NO- ${p2(a.no)}${cont?" (Contd.)":""}`;
+   d.text(atitle,W/2,y,{align:"center"});
+   const tw=d.getTextWidth(atitle);d.setLineWidth(.3);d.line(W/2-tw/2,y+1.2,W/2+tw/2,y+1.2);
+   y+=8;
+   d.setFont("times","bold");d.setFontSize(12);
+   const uLines=d.splitTextToSize(san(`Unit NO- ${p2(a.no)} - ${a.title}`),CW);
+   d.text(uLines,M,y);
+   y+=uLines.length*5+2.5;
+   if(!cont){
+    d.setFont("times","normal");d.setFontSize(11);
+    d.text(`Assignment Declaration Date: ${fmtDateOrDots(dt.decl,"…………………………")}`,M,y);y+=5.8;
+    d.text(`Assignment Submission Date (on or before): ${fmtDateOrDots(dt.sub,"…………………………")}`,M,y);y+=5.8;
+    d.text(`Assignment assessment declaration Date by faculty (on or before): ${fmtDateOrDots(dt.ass,"…………………………")}`,M,y);y+=5.8;
+    d.setFont("times","bold");
+    d.text(`Maximum marks for Assignment: ${a.maxMarks}`,M,y);y+=6.5;
+   }
+   // 2-row merged header matching Assignment format.xlsx rows 19-20
+   const h1=6.5,h2=6.5,hh=h1+h2;
+   d.setLineWidth(.3);d.setDrawColor(0);
+   d.rect(X[0],y,cw[0],hh);ct("Question NO.",X[0],y,cw[0],hh,9.5,1);
+   d.rect(X[1],y,cw[1],hh);ct("Question Statement",X[1],y,cw[1],hh,10,1);
+   d.rect(X[2],y,cw[2]+cw[3]+cw[4],h1);ct("Mapping Number",X[2],y,cw[2]+cw[3]+cw[4],h1,9.5,1);
+   ["CO","PO","PSO"].forEach((lbl,i)=>{
+    d.rect(X[2+i],y+h1,cw[2+i],h2);ct(lbl,X[2+i],y+h1,cw[2+i],h2,9.5,1);
+   });
+   d.rect(X[5],y,cw[5],hh);ct("Blooms Level",X[5],y,cw[5],hh,9.5,1);
+   d.rect(X[6],y,cw[6],hh);ct("Marks",X[6],y,cw[6],hh,9.5,1);
+   return y+hh;
+  };
+
+  let y=drawHeader(false);
+  const LIM=PH-M-24;
+  a.qs.forEach((q,qi)=>{
+   const qLines=nl(q.text,cw[1],10.5);
+   const bLines=nl(q.bloom,cw[5],9.5);
+   const rh=Math.max(10.5,qLines*4.4+3.6,bLines*4.0+3.6);
+   if(y+rh>LIM){
+    d.addPage();
+    y=drawHeader(true);
+   }
+   d.setLineWidth(.3);d.setDrawColor(0);
+   for(let c=0;c<7;c++)d.rect(X[c],y,cw[c],rh);
+   ct(String(qi+1),X[0],y,cw[0],rh,10.5,0);
+   ct(q.text,X[1],y,cw[1],rh,10.5,0,"l");
+   ct(q.co||("CO"+a.no),X[2],y,cw[2],rh,10,0);
+   ct(q.po||"PO1",X[3],y,cw[3],rh,10,0);
+   ct(String(q.pso||"1"),X[4],y,cw[4],rh,10,0);
+   ct(q.bloom||"2 (Understand)",X[5],y,cw[5],rh,9.5,0);
+   ct(String(q.marks||""),X[6],y,cw[6],rh,10.5,0);
+   y+=rh;
+  });
+
+  // Sign-off & note matching Assignment format.xlsx rows 30 & 33
+  if(y+22>PH-M){d.addPage();y=M+14}
+  y+=14;
+  d.setFont("times","bold");d.setFontSize(11);
+  d.text("Course coordinator",M,y);
+  d.text("HOD",W-M,y,{align:"right"});
+  y+=8;
+  d.setFont("times","normal");d.setFontSize(10);
+  d.text("Note- Faculty can add more questions according to weightage of unit.",M,y);
+ });
+ return d;
+}
+
+/* ---------- Assignment Model Solutions PDF ---------- */
+function makeAssignSolPDF(list,k){
+ const d=new window.jspdf.jsPDF({unit:"mm",format:"a4",orientation:"p"}),M=12,W=210,PH=297,CW=W-2*M;
+ const abbr=$("kabbr").value.trim();
+ const subjStr=abbr?`${abbr} ${k.code}`:`${k.name} (${k.code})`;
+ const staff=$("kstaff").value.trim();
+ const fit=(t,w,sz)=>{t=san(t);d.setFontSize(sz);while(d.getTextWidth(t)>w-2&&sz>7){sz-=.5;d.setFontSize(sz)}return t};
+
+ list.forEach((a,idx)=>{
+  if(idx)d.addPage();
+  const drawHead=cont=>{
+   let y=M;
+   drawLogo(d,M+2,y,22,26);
+   d.setTextColor(0);
+   d.setFont("times","normal");d.setFontSize(11);d.text("KJEI's",116,y+6,{align:"center"});
+   d.setFont("times","bold");d.setFontSize(19);d.text("TRINITY POLYTECHNIC, PUNE",116,y+14,{align:"center"});
+   d.setFont("times","normal");d.setFontSize(10.5);d.text("Sr. No. 25 &27, Near Bopdeo Ghat, Kondhawa Saswad Road , Dist. Pune.",116,y+20.5,{align:"center"});
+   y+=27;
+   d.setLineWidth(.35);d.setDrawColor(0);d.line(M,y,W-M,y);
+   y+=6.5;
+   d.setFont("times","bold");d.setFontSize(11.5);
+   const rightTxt=`Name of Faculty: ${san(staff)}`;
+   const rw=d.getTextWidth(rightTxt);
+   d.text(fit(`Name of Subject & Code: ${subjStr}`,CW-rw-6,11.5),M,y);
+   d.setFontSize(11.5);d.text(rightTxt,W-M,y,{align:"right"});
+   y+=8.5;
+   if(a.banner){
+    d.setFillColor(232,240,254);d.setDrawColor(148,163,184);d.setLineWidth(.25);
+    d.rect(M,y-4.5,CW,6.8,"FD");
+    d.setFont("times","bold");d.setFontSize(11.5);d.setTextColor(15,23,42);
+    d.text(san(a.banner).toUpperCase(),W/2,y,{align:"center"});
+    d.setTextColor(0);d.setDrawColor(0);
+    y+=7.5;
+   }
+   d.setFont("times","bold");d.setFontSize(14);
+   d.text(`ASSIGNMENT NO- ${p2(a.no)} — MODEL SOLUTIONS${cont?" (Contd.)":""}`,W/2,y,{align:"center"});
+   y+=7;
+   d.setFont("times","bold");d.setFontSize(11.5);
+   const uLines=d.splitTextToSize(san(`Unit NO- ${p2(a.no)} - ${a.title}   (Maximum Marks: ${a.maxMarks})`),CW);
+   d.text(uLines,M,y);
+   return y+uLines.length*4.8+3;
+  };
+
+  let y=drawHead(false);
+  const LIM=PH-M-16;
+  a.qs.forEach((q,qi)=>{
+   const qTitle=san(`Q${qi+1}. ${q.text}  [${q.co} | ${q.po} | PSO ${q.pso} | ${q.bloom} | ${q.marks} Marks]`);
+   d.setFont("times","bold");d.setFontSize(10.5);
+   const qL=d.splitTextToSize(qTitle,CW-5);
+   const qH=qL.length*4.3+3.5;
+
+   const solClean=san((q.solution||"(Solution not generated yet)").replace(/\*\*/g,""));
+   d.setFont("times","normal");d.setFontSize(10);
+   const sL=d.splitTextToSize(solClean,CW-5);
+   const sH=Math.max(10,sL.length*4.2+4.5);
+
+   if(y+qH+Math.min(sH,24)>LIM){
+    d.addPage();
+    y=drawHead(true);
+   }
+   d.setLineWidth(.3);d.setDrawColor(0);
+   d.setFillColor(232,240,254);
+   d.rect(M,y,CW,qH,"FD");
+   d.setFont("times","bold");d.setFontSize(10.5);d.setTextColor(0);
+   d.text(qL,M+2.5,y+4.2);
+   y+=qH;
+
+   // Render solution lines with page-split support for long answers
+   let lineIdx=0;
+   while(lineIdx<sL.length){
+    const avail=LIM-y;
+    const maxLines=Math.max(2,Math.floor((avail-4.5)/4.2));
+    const chunk=sL.slice(lineIdx,lineIdx+maxLines);
+    const boxH=Math.max(9,chunk.length*4.2+4.2);
+    d.rect(M,y,CW,boxH);
+    d.setFont("times","normal");d.setFontSize(10);
+    d.text(chunk,M+2.5,y+4.2);
+    y+=boxH;
+    lineIdx+=chunk.length;
+    if(lineIdx<sL.length){
+     d.addPage();
+     y=drawHead(true);
+    }
+   }
+   y+=3.5;
+  });
+
+  if(y+16>PH-M){d.addPage();y=M+12}
+  y+=10;
+  d.setFont("times","bold");d.setFontSize(11);
+  d.text("Course coordinator",M,y);
+  d.text("HOD",W-M,y,{align:"right"});
+ });
+ return d;
+}
+
+$("asnpdf").onclick=()=>{
+ const m=$("asnmsg"),k=kcourse();
+ if(!ASN.length||!k){m.textContent="Please generate the assignments first.";return}
+ if(!(window.jspdf&&window.jspdf.jsPDF)){m.textContent="PDF library did not load. Reload the page.";return}
+ try{
+  const d=makeAssignPDF(ASN,k),fn=san(`Assignments_${k.code}_${$("ayear").value.trim()||"2026-27"}.pdf`).replace(/[^\w\-.]+/g,"_");
+  d.save(fn);m.textContent="Assignments PDF downloaded (ready to print).";
+ }catch(e){m.textContent="PDF could not be created: "+(e.message||e.code||"error")}
+};
+$("asnsolpdf").onclick=()=>{
+ const m=$("asnmsg"),k=kcourse();
+ if(!ASN.length||!k){m.textContent="Please generate the assignments and solutions first.";return}
+ if(!(window.jspdf&&window.jspdf.jsPDF)){m.textContent="PDF library did not load. Reload the page.";return}
+ try{
+  const d=makeAssignSolPDF(ASN,k),fn=san(`Assignment_Solutions_${k.code}_${$("ayear").value.trim()||"2026-27"}.pdf`).replace(/[^\w\-.]+/g,"_");
+  d.save(fn);m.textContent="Assignment Solutions PDF downloaded.";
+ }catch(e){m.textContent="PDF could not be created: "+(e.message||e.code||"error")}
+};
+
+/* ---------- Differentiated Assignments (Bright / Average / Weak) ---------- */
+let DIF_ASN=[];
+let DIF_FILTER="all";
+const DIF_META={
+ bright:{
+  key:"bright",
+  label:"Bright Students",
+  short:"Bright",
+  diffLabel:"Average / Moderate Difficulty",
+  banner:"ASSIGNMENT FOR BRIGHT STUDENTS",
+  badgeClass:"cat-bright",
+  order:1,
+  promptRule:`Target Group: BRIGHT STUDENTS (Average / Moderate Difficulty Level).
+- Design diploma-level questions of moderate (average) difficulty that test conceptual application, practical problem-solving, analytical comparison, or field calculations from the syllabus.
+- Use mainly Bloom's levels "3 (Apply)" and "4 (Analyze)" (with 1-2 "2 (Understand)" conceptual questions).
+- Keep questions fair, clear, and strictly within the MSBTE diploma syllabus (not overly obscure).`
+ },
+ average:{
+  key:"average",
+  label:"Average Students",
+  short:"Average",
+  diffLabel:"Lower Difficulty",
+  banner:"ASSIGNMENT FOR AVERAGE STUDENTS",
+  badgeClass:"cat-average",
+  order:2,
+  promptRule:`Target Group: AVERAGE STUDENTS (Lower Difficulty Level).
+- Design straightforward, lower-difficulty diploma questions focusing on clear explanations, classifications, working principles, standard procedures, and simple direct applications.
+- Use mainly Bloom's levels "2 (Understand)" and basic "3 (Apply)" (plus 1 "1 (Remember)" question).
+- Avoid multi-step tricky problems; keep every question clear and approachable.`
+ },
+ weak:{
+  key:"weak",
+  label:"Weak Students",
+  short:"Weak",
+  diffLabel:"Very Simple & Easy to Understand",
+  banner:"ASSIGNMENT FOR WEAK STUDENTS",
+  badgeClass:"cat-weak",
+  order:3,
+  promptRule:`Target Group: WEAK STUDENTS (Very Simple & Easy-to-Understand Level).
+- Design VERY SIMPLE, direct, and easy-to-understand questions using clear, plain language that builds student confidence.
+- Focus on core definitions, listing key points/advantages/uses, naming parts/types, and brief direct explanations.
+- Use mainly Bloom's level "1 (Remember)" and simple "2 (Understand)".
+- Keep each question short, single-part, and unambiguous.`
+ }
+};
+
+function fallbackDifQs(u,catKey,qCnt,maxMarks,mode){
+ const topics=u.rows.map(r=>topicOnly(r.title));
+ const bank={
+  bright:[
+   t=>`Analyze the engineering factors governing ${t} and explain their practical impact on field performance.`,
+   t=>`Compare different methods or types associated with ${t} with suitable technical justification.`,
+   t=>`Apply standard engineering principles to solve a practical field situation related to ${t}.`,
+   t=>`Evaluate the quality control measures and standard specifications required for ${t}.`,
+   t=>`Illustrate with a neat labeled sketch the working mechanism and design considerations of ${t}.`,
+   t=>`Examine common field problems encountered in ${t} and suggest suitable remedial measures.`
+  ],
+  average:[
+   t=>`Explain the working principle and importance of ${t} in civil engineering.`,
+   t=>`Classify the different types of ${t} and describe any two in brief.`,
+   t=>`Describe the step-by-step standard procedure involved in ${t}.`,
+   t=>`State the advantages, limitations, and field applications of ${t}.`,
+   t=>`Explain the key factors affecting ${t} with neat points.`,
+   t=>`Discuss the standard precautions and requirements for ${t}.`
+  ],
+  weak:[
+   t=>`Define ${t} in simple words.`,
+   t=>`List any four main uses or objectives of ${t}.`,
+   t=>`State any four important points about ${t}.`,
+   t=>`Name the main types or components of ${t}.`,
+   t=>`Write a short and simple note on ${t}.`,
+   t=>`State any two advantages and two applications of ${t}.`
+  ]
+ };
+ const bloomsByCat={
+  bright:["3 (Apply)","4 (Analyze)","3 (Apply)","4 (Analyze)","3 (Apply)","2 (Understand)"],
+  average:["2 (Understand)","2 (Understand)","2 (Understand)","3 (Apply)","2 (Understand)","1 (Remember)"],
+  weak:["1 (Remember)","1 (Remember)","1 (Remember)","1 (Remember)","2 (Understand)","1 (Remember)"]
+ };
+ const posByCat={
+  bright:["PO2","PO4","PO3","PO5","PO3","PO2"],
+  average:["PO1","PO1","PO4","PO3","PO2","PO5"],
+  weak:["PO1","PO1","PO1","PO1","PO2","PO1"]
+ };
+ const tpls=bank[catKey]||bank.average;
+ const bms=bloomsByCat[catKey]||bloomsByCat.average;
+ const pos=posByCat[catKey]||posByCat.average;
+ const qs=[];
+ for(let i=0;i<qCnt;i++){
+  const tp=topics[i%topics.length]||u.title;
+  const qText=tpls[i%tpls.length](tp);
+  qs.push({
+   qno:i+1,
+   text:qText,
+   co:"CO"+u.no,
+   po:pos[i%pos.length],
+   pso:"1",
+   bloom:bms[i%bms.length],
+   marks:2,
+   solution:`1. Meaning: ${tp} is an essential concept covered in Unit ${u.no} (${u.title}).
+2. Key Points: State the core definition, main features, and standard MSBTE diploma points relevant to ${tp}.`
+  });
+ }
+ distributeMarks(qs,maxMarks,mode);
+ return qs;
+}
+
+async function generateSolutionsForItem(a,k){
+ const meta=DIF_META[a.cat]||DIF_META.average;
+ const qList=a.qs.map((q,i)=>`Q${i+1} (${q.marks} Marks, ${q.bloom}): ${q.text}`).join("\n");
+ const solStyle=a.cat==="weak"
+  ?"Keep answers very simple, short, clear, and easy for weak diploma students to memorize (use simple bullet points 1., 2., 3.)."
+  :a.cat==="average"
+  ?"Keep answers clear, structured, and easy to follow with neat numbered points."
+  :"Provide thorough, well-structured MSBTE diploma model answers with clear technical reasoning, steps, or comparisons.";
+ const prompt=`You are an experienced MSBTE diploma engineering teacher at Trinity Polytechnic, Pune.
+Course: ${k.name} (${k.code}), Semester ${ROM[k.sem-1]}, Unit ${a.no}: ${a.title}.
+Student Group: ${meta.label} (${meta.diffLabel}).
+Write accurate, MSBTE diploma exam-ready model solutions for each assignment question below.
+Guidelines:
+- ${solStyle}
+- Match the answer length to the allocated marks (${a.maxMarks} total marks across ${a.qs.length} questions).
+- Use plain ASCII punctuation (no markdown bold asterisks ** or # headers; use numbered points 1., 2., 3. and clean line breaks).
+QUESTIONS:
+${qList}
+
+Reply with ONLY a JSON array of objects, one per question, like:
+[{"qno":1,"solution":"1. Definition: ...\n2. Key Points: ..."}]`;
+
+ let res=await askAI(prompt,"default"),arr=res&&res.data?extractArray(res.data):null;
+ if(!arr){
+  await sleep(1800);
+  res=await askAI(prompt,"default");
+  arr=res&&res.data?extractArray(res.data):null;
+ }
+ a.qs.forEach((q,qi)=>{
+  const hit=arr&&(arr.find(x=>+x.qno===qi+1)||arr[qi]);
+  const sol=hit&&typeof hit.solution==="string"?hit.solution.trim():"";
+  q.solution=sol||`1. Core Concept: State the key definition and principle of ${a.title} related to Q${qi+1}.
+2. Explanation: Write the main technical points clearly as per MSBTE diploma curriculum.`;
+ });
+ return res&&res.by?res.by:"";
+}
+
+function renderDIF(){
+ const box=$("diflist");
+ const hasAny=Array.isArray(DIF_ASN)&&DIF_ASN.length>0;
+ $("difpdf").disabled=!hasAny;
+ $("difsolregen").disabled=!hasAny;
+ const hasSol=hasAny&&DIF_ASN.some(a=>a.qs.some(q=>q.solution&&q.solution.trim()));
+ $("difsolpdf").disabled=!hasSol;
+ $("difcatdl").style.display=hasAny?"flex":"none";
+
+ document.querySelectorAll("#diffilter .fbtn").forEach(b=>{
+  b.classList.toggle("on",b.dataset.f===DIF_FILTER);
+ });
+
+ if(!hasAny){
+  box.innerHTML='<span class="note">Click <b>Generate Assignments &amp; Solutions with AI</b> above to generate unit-wise assignments and solutions for Bright, Average, and Weak students.</span>';
+  return;
+ }
+
+ const psoCount=Math.max(2,lines($("psos").value,/^PSO\s*\d+\s*[:.)\-–]*\s*/i).length);
+ const psoOpts=Array.from({length:psoCount},(_,i)=>String(i+1));
+
+ const visible=DIF_ASN.map((a,idx)=>({a,idx})).filter(({a})=>DIF_FILTER==="all"||a.cat===DIF_FILTER);
+ if(!visible.length){
+  box.innerHTML='<span class="note">No assignments generated for this filter yet. Choose "Show All Groups" or generate this group above.</span>';
+  return;
+ }
+
+ box.innerHTML=visible.map(({a,idx})=>{
+  const meta=DIF_META[a.cat]||DIF_META.average;
+  const sumM=Number(a.qs.reduce((s,q)=>s+(+q.marks||0),0).toFixed(2));
+  const warnCnt=a.qs.length<5?` · <span style="color:var(--err)">Minimum 5 questions recommended</span>`:"";
+  return `<div class="card asn-unit" style="margin-bottom:14px">
+   <div class="row" style="justify-content:space-between;margin:0 0 10px">
+    <div>
+     <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:4px">
+      <span class="cat-badge ${meta.badgeClass}">${esc2(meta.banner)}</span>
+      <span class="note">${esc2(meta.diffLabel)}</span>
+     </div>
+     <b style="font-size:15px;color:var(--tx)">ASSIGNMENT NO- ${p2(a.no)} · Unit NO- ${p2(a.no)} - ${esc2(a.title)}</b>
+     <div class="hint" style="margin-top:3px">Questions: <b>${a.qs.length}</b> · Total Marks: <b>${sumM}</b> (Max Marks: <b>${a.maxMarks}</b>)${warnCnt}</div>
+    </div>
+    <div class="row" style="margin:0">
+     <button type="button" class="sec dif-redist" data-idx="${idx}" style="padding:6px 11px;font-size:12px">Auto-Balance Marks</button>
+     <button type="button" class="sec dif-addq" data-idx="${idx}" style="padding:6px 11px;font-size:12px">+ Add Question</button>
+    </div>
+   </div>
+   ${a.qs.map((q,qi)=>`<div class="asn-qbox">
+    <div class="row" style="justify-content:space-between;margin:0 0 6px">
+     <span class="pill-badge">Question ${qi+1} (${esc2(meta.short)})</span>
+     <button type="button" class="sec dif-delq" data-idx="${idx}" data-qi="${qi}" style="padding:3px 9px;font-size:12px">Remove</button>
+    </div>
+    <textarea class="dif-qt" data-idx="${idx}" data-qi="${qi}" rows="2" style="min-height:50px">${esc2(q.text)}</textarea>
+    <div class="asn-qmeta">
+     <div><label>CO</label><select class="dif-qf" data-idx="${idx}" data-qi="${qi}" data-f="co">${[1,2,3,4,5,6].map(n=>`<option value="CO${n}"${q.co==="CO"+n?" selected":""}>CO${n}</option>`).join("")}</select></div>
+     <div><label>PO</label><select class="dif-qf" data-idx="${idx}" data-qi="${qi}" data-f="po">${PO.map(p=>`<option value="${p[0]}"${q.po===p[0]?" selected":""}>${p[0]}</option>`).join("")}</select></div>
+     <div><label>PSO</label><select class="dif-qf" data-idx="${idx}" data-qi="${qi}" data-f="pso">${psoOpts.map(v=>`<option value="${v}"${String(q.pso)===v?" selected":""}>${v}</option>`).join("")}</select></div>
+     <div><label>Bloom’s Level</label><select class="dif-qf" data-idx="${idx}" data-qi="${qi}" data-f="bloom">${BLOOM_OPTS.map(b=>`<option value="${b}"${q.bloom===b?" selected":""}>${b}</option>`).join("")}</select></div>
+     <div><label>Marks</label><input type="number" step="0.5" min="0.5" class="dif-qf" data-idx="${idx}" data-qi="${qi}" data-f="marks" value="${q.marks}"></div>
+    </div>
+    <div style="margin-top:8px">
+     <label style="font-size:12px;color:var(--good)">Model Solution (Auto-Generated · Editable)</label>
+     <textarea class="dif-solt" data-idx="${idx}" data-qi="${qi}" rows="3" style="min-height:66px">${esc2(q.solution||"")}</textarea>
+    </div>
+   </div>`).join("")}
+  </div>`;
+ }).join("");
+}
+
+$("diffilter").onclick=e=>{
+ const b=e.target.closest(".fbtn");if(!b)return;
+ DIF_FILTER=b.dataset.f;
+ renderDIF();
+};
+
+$("diflist").oninput=e=>{
+ const t=e.target;
+ if(t.classList.contains("dif-qt")){DIF_ASN[+t.dataset.idx].qs[+t.dataset.qi].text=t.value;saveDraft()}
+ else if(t.classList.contains("dif-solt")){DIF_ASN[+t.dataset.idx].qs[+t.dataset.qi].solution=t.value;saveDraft()}
+ else if(t.classList.contains("dif-qf")){
+  const a=DIF_ASN[+t.dataset.idx],q=a.qs[+t.dataset.qi],f=t.dataset.f;
+  q[f]=f==="marks"?(+t.value||0):t.value;
+  saveDraft();
+ }
+};
+$("diflist").onchange=e=>{
+ if(e.target.classList.contains("dif-qf")){renderDIF();saveDraft()}
+};
+$("diflist").onclick=e=>{
+ const b=e.target.closest("button");if(!b)return;
+ const idx=+b.dataset.idx;
+ if(b.classList.contains("dif-addq")){
+  const a=DIF_ASN[idx];
+  const defBloom=a.cat==="bright"?"3 (Apply)":a.cat==="weak"?"1 (Remember)":"2 (Understand)";
+  a.qs.push({qno:a.qs.length+1,text:"",co:"CO"+a.no,po:"PO1",pso:"1",bloom:defBloom,marks:2,solution:""});
+  renderDIF();saveDraft();
+ }else if(b.classList.contains("dif-delq")){
+  const a=DIF_ASN[idx];
+  if(a.qs.length<=1)return;
+  a.qs.splice(+b.dataset.qi,1);
+  a.qs.forEach((q,i)=>q.qno=i+1);
+  renderDIF();saveDraft();
+ }else if(b.classList.contains("dif-redist")){
+  const a=DIF_ASN[idx];
+  a.maxMarks=Math.max(1,+$("difmax").value||a.maxMarks||10);
+  distributeMarks(a.qs,a.maxMarks,$("difdist").value);
+  renderDIF();saveDraft();
+ }
+};
+
+$("difgen").onclick=async()=>{
+ const m=$("difmsg"),k=kcourse();m.textContent="";
+ if(!k){m.textContent="Please enter the course code (and course name if custom) in Step 1 first.";return}
+ const{U,bad}=readUnits();if(bad){m.textContent="Step 1 (Course Setup) - "+bad;return}
+ const maxMarks=Math.max(1,+$("difmax").value||10);
+ const qCnt=Math.max(5,Math.min(12,+$("difqcnt").value||5));
+ $("difqcnt").value=qCnt;
+ const distMode=$("difdist").value;
+ const unitScope=$("difscope").value;
+ const catScope=$("difcat").value;
+ const targetUnits=unitScope==="all"?U:U.filter(u=>String(u.no)===unitScope);
+ const targetCats=catScope==="all"?["bright","average","weak"]:[catScope];
+ const psos=lines($("psos").value,/^PSO\s*\d+\s*[:.)\-–]*\s*/i);
+ const psoDesc=psos.map((p,i)=>`PSO${i+1}: ${p}`).join("\n")||"PSO1: Core civil engineering design & planning\nPSO2: Construction execution & maintenance";
+ const poDesc=PO.map(p=>`${p[0]} - ${p[1]}: ${p[2]}`).join("\n");
+
+ $("difgen").disabled=true;$("difsolregen").disabled=true;
+ const generated=[];let usedEngine="";
+ const totalSteps=targetUnits.length*targetCats.length;
+ let stepNum=0;
+
+ try{
+  for(const u of targetUnits){
+   const syllabusTxt=u.rows.map(r=>`${r.title}${u.tlos&&u.tlos[tkey(r.tlo)]?" ("+u.tlos[tkey(r.tlo)]+")":""}`).join("\n");
+   for(const catKey of targetCats){
+    stepNum++;
+    const meta=DIF_META[catKey];
+    if(stepNum>1)await sleep(900);
+    m.textContent=`[${stepNum}/${totalSteps}] Generating Unit ${p2(u.no)} (${meta.label}) questions…`;
+
+    const prompt=`You are an experienced MSBTE diploma engineering faculty member at Trinity Polytechnic, Pune.
+Create a unit assignment for:
+Course: ${k.name} (${k.code}), Semester ${ROM[k.sem-1]}
+Unit ${u.no}: ${u.title}
+Unit Course Outcome (CO${u.no}): ${u.costmt||"Apply concepts of "+u.title}
+
+DIFFICULTY SPECIFICATION:
+${meta.promptRule}
+
+SYLLABUS TOPICS OF UNIT ${u.no}:
+${syllabusTxt}
+
+PROGRAM OUTCOMES:
+${poDesc}
+
+DEPARTMENTAL PSOs:
+${psoDesc}
+
+TASK:
+Generate exactly ${qCnt} MSBTE diploma assignment questions strictly from the syllabus topics of Unit ${u.no} matching the target group's difficulty level.
+Map each question accurately to:
+- "co": "CO${u.no}"
+- "po": one primary PO from "PO1" to "PO7"
+- "pso": "1" or "2" (just the PSO number string, up to ${Math.max(1,psos.length)})
+- "bloom": exact label from "1 (Remember)", "2 (Understand)", "3 (Apply)", "4 (Analyze)", "5 (Evaluate)", "6 (Create)"
+Reply with ONLY a JSON array of ${qCnt} objects like:
+[{"qno":1,"text":"...","co":"CO${u.no}","po":"PO1","pso":"1","bloom":"2 (Understand)"}]`;
+
+    let res=await askAI(prompt,"default"),arr=res&&res.data?extractArray(res.data):null;
+    if(res&&res.by)usedEngine=res.by;
+    if(!arr||arr.length<5){
+     await sleep(1800);
+     res=await askAI(prompt,"default");
+     arr=res&&res.data?extractArray(res.data):null;
+     if(res&&res.by)usedEngine=res.by;
+    }
+
+    let qs=[];
+    if(arr&&arr.length){
+     qs=arr.slice(0,Math.max(qCnt,arr.length)).map((it,qi)=>({
+      qno:qi+1,
+      text:String(it.text||it.question||"").trim(),
+      co:/^CO[1-6]$/i.test(String(it.co||"").trim())?String(it.co).trim().toUpperCase():"CO"+u.no,
+      po:/^PO[1-7]$/i.test(String(it.po||"").trim())?String(it.po).trim().toUpperCase():"PO1",
+      pso:String(it.pso||"1").replace(/[^0-9]/g,"")||"1",
+      bloom:normBloom(it.bloom),
+      marks:2,
+      solution:""
+     })).filter(q=>q.text);
+    }
+    if(qs.length<5){
+     qs=fallbackDifQs(u,catKey,qCnt,maxMarks,distMode);
+    }else{
+     distributeMarks(qs,maxMarks,distMode);
+    }
+
+    const item={
+     no:u.no,
+     title:u.title,
+     cat:catKey,
+     banner:meta.banner,
+     maxMarks,
+     qs
+    };
+
+    // Automatically generate model solutions immediately for this unit & group
+    m.textContent=`[${stepNum}/${totalSteps}] Auto-generating model solutions for Unit ${p2(u.no)} (${meta.label})…`;
+    await sleep(700);
+    const solEng=await generateSolutionsForItem(item,k);
+    if(solEng)usedEngine=solEng;
+
+    generated.push(item);
+   }
+  }
+
+  // Merge with existing DIF_ASN cleanly (sorted by Unit No, then Bright -> Average -> Weak)
+  const map=new Map(DIF_ASN.map(x=>[`${x.no}_${x.cat}`,x]));
+  generated.forEach(g=>map.set(`${g.no}_${g.cat}`,g));
+  DIF_ASN=[...map.values()].sort((a,b)=>(a.no-b.no)||((DIF_META[a.cat]?.order||9)-(DIF_META[b.cat]?.order||9)));
+  if(catScope!=="all")DIF_FILTER=catScope;
+
+  renderDIF();saveDraft();
+  m.textContent=`Generated ${generated.length} differentiated assignment(s) with automatic model solutions${usedEngine?" via "+usedEngine:""}. Download the PDFs above or edit below.`;
+ }catch(e){
+  m.textContent="Something went wrong while generating differentiated assignments. Please try again.";
+ }finally{
+  $("difgen").disabled=false;$("difsolregen").disabled=false;
+ }
+};
+
+$("difsolregen").onclick=async()=>{
+ const m=$("difmsg"),k=kcourse();
+ if(!k||!DIF_ASN.length){m.textContent="Generate differentiated assignments first.";return}
+ $("difsolregen").disabled=true;$("difgen").disabled=true;
+ try{
+  for(let i=0;i<DIF_ASN.length;i++){
+   const a=DIF_ASN[i];
+   const meta=DIF_META[a.cat]||DIF_META.average;
+   if(i>0)await sleep(900);
+   m.textContent=`Regenerating solutions for Unit ${p2(a.no)} (${meta.label})… ${i+1} of ${DIF_ASN.length}`;
+   await generateSolutionsForItem(a,k);
+  }
+  renderDIF();saveDraft();
+  m.textContent="All model solutions updated.";
+ }catch(e){
+  m.textContent="Could not regenerate all solutions. Please try again.";
+ }finally{
+  $("difsolregen").disabled=false;$("difgen").disabled=false;
+ }
+};
+
+$("difpdf").onclick=()=>{
+ const m=$("difmsg"),k=kcourse();
+ if(!DIF_ASN.length||!k){m.textContent="Please generate differentiated assignments first.";return}
+ if(!(window.jspdf&&window.jspdf.jsPDF)){m.textContent="PDF library did not load. Reload the page.";return}
+ try{
+  const d=makeAssignPDF(DIF_ASN,k),fn=san(`Differentiated_Assignments_Bright_Avg_Weak_${k.code}_${$("ayear").value.trim()||"2026-27"}.pdf`).replace(/[^\w\-.]+/g,"_");
+  d.save(fn);m.textContent="Combined Assignments PDF (Bright, Average & Weak) downloaded.";
+ }catch(e){m.textContent="PDF could not be created: "+(e.message||e.code||"error")}
+};
+$("difsolpdf").onclick=()=>{
+ const m=$("difmsg"),k=kcourse();
+ if(!DIF_ASN.length||!k){m.textContent="Please generate differentiated assignments first.";return}
+ if(!(window.jspdf&&window.jspdf.jsPDF)){m.textContent="PDF library did not load. Reload the page.";return}
+ try{
+  const d=makeAssignSolPDF(DIF_ASN,k),fn=san(`Differentiated_Solutions_Bright_Avg_Weak_${k.code}_${$("ayear").value.trim()||"2026-27"}.pdf`).replace(/[^\w\-.]+/g,"_");
+  d.save(fn);m.textContent="Combined Model Solutions PDF (Bright, Average & Weak) downloaded.";
+ }catch(e){m.textContent="PDF could not be created: "+(e.message||e.code||"error")}
+};
+$("difcatdl").onclick=e=>{
+ const b=e.target.closest(".dif-dl-one");if(!b)return;
+ const m=$("difmsg"),k=kcourse();
+ const cat=b.dataset.cat,kind=b.dataset.kind;
+ const sub=DIF_ASN.filter(a=>a.cat===cat);
+ if(!sub.length||!k){m.textContent=`No ${DIF_META[cat].label} assignments generated yet.`;return}
+ try{
+  const ay=$("ayear").value.trim()||"2026-27";
+  const d=kind==="sol"?makeAssignSolPDF(sub,k):makeAssignPDF(sub,k);
+  const fn=san(`Assignments_${DIF_META[cat].short}_${kind==="sol"?"Solutions_":""}${k.code}_${ay}.pdf`).replace(/[^\w\-.]+/g,"_");
+  d.save(fn);m.textContent=`${DIF_META[cat].label} ${kind==="sol"?"Solutions":"Assignments"} PDF downloaded.`;
+ }catch(err){m.textContent="PDF could not be created: "+(err.message||err.code||"error")}
+};
+
+/* ---------- Unit-Wise Class Tests (10 Marks: 3x2M + 1x4M) & Solutions ---------- */
+let CT_LIST=[];
+const CT_DATES={};
+
+function fallbackClassTestQs(u){
+ const topics=u.rows.map(r=>topicOnly(r.title));
+ const t1=topics[0]||u.title;
+ const t2=topics[Math.min(1,topics.length-1)]||u.title;
+ const t3=topics[Math.min(2,topics.length-1)]||u.title;
+ const t4=topics[Math.floor(topics.length/2)]||u.title;
+ return[
+  {
+   qno:1,
+   text:`Define ${t1} and state its primary significance.`,
+   marks:2,
+   solution:`1. Definition: ${t1} refers to the fundamental engineering concept and method covered in Unit ${u.no} (${u.title}).
+2. Significance: It ensures accuracy, safety, and standard compliance in civil engineering applications.`
+  },
+  {
+   qno:2,
+   text:`Classify the main types or components of ${t2}.`,
+   marks:2,
+   solution:`1. Classification of ${t2}: List the primary categories as per MSBTE syllabus.
+2. Key Features: Briefly state the distinguishing characteristic of each type.`
+  },
+  {
+   qno:3,
+   text:`State any four important factors or advantages related to ${t3}.`,
+   marks:2,
+   solution:`1. Point 1: Improves field efficiency and reliability in ${t3}.
+2. Point 2: Ensures adherence to standard engineering specifications.
+3. Point 3: Reduces operational errors and material wastage.
+4. Point 4: Supports economical and safe engineering execution.`
+  },
+  {
+   qno:4,
+   text:`Explain in detail the working principle, procedure, and practical applications of ${t4}.`,
+   marks:4,
+   solution:`1. Principle: Explain the core technical principle governing ${t4}.
+2. Step-by-Step Procedure: Describe the standard methodology or sequence of operations.
+3. Key Considerations: Mention important governing parameters or precautions.
+4. Practical Applications: State two real-world civil engineering applications from Unit ${u.no}.`
+  }
+ ];
+}
+
+async function generateClassTestSolutions(ctItem,k){
+ const qList=ctItem.qs.map((q,i)=>`Q.${i+1} (${q.marks} Marks): ${q.text}`).join("\n");
+ const prompt=`You are an experienced MSBTE diploma engineering teacher at Trinity Polytechnic, Pune.
+Course: ${k.name} (${k.code}), Semester ${SEMW[k.sem-1]}, Unit ${ctItem.no}: ${ctItem.title}.
+Write clear, accurate, MSBTE diploma exam-ready model answers/solutions for each Class Test question below (Total 10 Marks: Q.1, Q.2, Q.3 are 2 Marks each; Q.4 is 4 Marks).
+Guidelines:
+- For 2-mark questions (Q.1 to Q.3): provide crisp, complete 2-mark exam answers (clear definition + 2-3 key points or neat labeled text diagram/formula).
+- For the 4-mark question (Q.4): provide a thorough 4-mark exam answer with 4-6 structured numbered points, explanation, or step-by-step procedure.
+- Keep language simple, accurate, and easy for diploma students to study.
+- Use plain ASCII punctuation (no markdown asterisks ** or # headers; use numbered points 1., 2., 3. and clean line breaks).
+QUESTIONS:
+${qList}
+
+Reply with ONLY a JSON array of 4 objects like:
+[{"qno":1,"solution":"1. Definition: ...\n2. Key Points: ..."}]`;
+
+ let res=await askAI(prompt,"default"),arr=res&&res.data?extractArray(res.data):null;
+ if(!arr){
+  await sleep(1800);
+  res=await askAI(prompt,"default");
+  arr=res&&res.data?extractArray(res.data):null;
+ }
+ ctItem.qs.forEach((q,qi)=>{
+  const hit=arr&&(arr.find(x=>+x.qno===qi+1)||arr[qi]);
+  const sol=hit&&typeof hit.solution==="string"?hit.solution.trim():"";
+  q.solution=sol||`Model Solution for Q.${qi+1} (${q.marks} Marks):
+1. Core Concept: State the key definition and principle of ${ctItem.title} relevant to Q.${qi+1}.
+2. Key Points: Explain the standard MSBTE diploma points clearly.`;
+ });
+ return res&&res.by?res.by:"";
+}
+
+function renderCT(){
+ const box=$("ctlist");
+ const hasAny=Array.isArray(CT_LIST)&&CT_LIST.length>0;
+ $("ctpdf").disabled=!hasAny;
+ $("ctsolregen").disabled=!hasAny;
+ const hasSol=hasAny&&CT_LIST.some(c=>c.qs.some(q=>q.solution&&q.solution.trim()));
+ $("ctsolpdf").disabled=!hasSol;
+
+ if(!hasAny){
+  box.innerHTML='<span class="note">Click <b>Generate Class Tests &amp; Solutions with AI</b> above to create 10-mark unit class tests and model solutions from your Step 1 syllabus.</span>';
+  return;
+ }
+
+ box.innerHTML=CT_LIST.map((ct,ci)=>{
+  const totalM=ct.qs.reduce((s,q)=>s+(+q.marks||0),0);
+  return `<div class="card asn-unit" style="margin-bottom:14px">
+   <div class="row" style="justify-content:space-between;margin:0 0 10px">
+    <div>
+     <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:3px">
+      <span class="pill-badge">Class Test ${ct.no}</span>
+      <span class="note">Max. Marks: <b>${totalM}</b> (3 × 2M + 1 × 4M)</span>
+     </div>
+     <b style="font-size:15.5px;color:var(--tx)">Unit ${p2(ct.no)} — ${esc2(ct.title)}</b>
+    </div>
+    <div class="row" style="margin:0">
+     <button type="button" class="sec ct-dl-one" data-ci="${ci}" data-kind="test" style="padding:6px 11px;font-size:12px">Download Test PDF</button>
+     <button type="button" class="sec ct-dl-one" data-ci="${ci}" data-kind="sol" style="padding:6px 11px;font-size:12px">Download Solution PDF</button>
+    </div>
+   </div>
+   ${ct.qs.map((q,qi)=>`<div class="asn-qbox">
+    <div class="row" style="justify-content:space-between;margin:0 0 6px">
+     <span class="pill-badge">Q.${qi+1} · ${q.marks} Marks</span>
+     <div style="display:flex;align-items:center;gap:6px">
+      <span class="note">Marks:</span>
+      <input type="number" min="1" max="10" step="1" class="ct-qm" data-ci="${ci}" data-qi="${qi}" value="${q.marks}" style="width:62px;padding:4px 7px;text-align:center;font-weight:600">
+     </div>
+    </div>
+    <textarea class="ct-qt" data-ci="${ci}" data-qi="${qi}" rows="2" style="min-height:48px">${esc2(q.text)}</textarea>
+    <div style="margin-top:8px">
+     <label style="font-size:12px;color:var(--good)">Model Solution for Q.${qi+1} (Auto-Generated · Editable)</label>
+     <textarea class="ct-solt" data-ci="${ci}" data-qi="${qi}" rows="3" style="min-height:66px">${esc2(q.solution||"")}</textarea>
+    </div>
+   </div>`).join("")}
+  </div>`;
+ }).join("");
+}
+
+$("ctlist").oninput=e=>{
+ const t=e.target;
+ if(t.classList.contains("ct-qt")){CT_LIST[+t.dataset.ci].qs[+t.dataset.qi].text=t.value;saveDraft()}
+ else if(t.classList.contains("ct-solt")){CT_LIST[+t.dataset.ci].qs[+t.dataset.qi].solution=t.value;saveDraft()}
+ else if(t.classList.contains("ct-qm")){CT_LIST[+t.dataset.ci].qs[+t.dataset.qi].marks=+t.value||0;saveDraft()}
+};
+$("ctlist").onchange=e=>{
+ if(e.target.classList.contains("ct-qm")){renderCT();saveDraft()}
+};
+$("ctlist").onclick=e=>{
+ const b=e.target.closest(".ct-dl-one");if(!b)return;
+ const m=$("ctmsg"),k=kcourse();
+ const item=CT_LIST[+b.dataset.ci];
+ if(!item||!k)return;
+ try{
+  const ay=$("ayear").value.trim()||"2026-27";
+  const d=b.dataset.kind==="sol"?makeClassTestSolPDF([item],k):makeClassTestPDF([item],k);
+  const fn=san(`Class_Test_${item.no}_${b.dataset.kind==="sol"?"Solutions_":""}${k.code}_${ay}.pdf`).replace(/[^\w\-.]+/g,"_");
+  d.save(fn);m.textContent=`Class Test ${item.no} ${b.dataset.kind==="sol"?"Solutions":"Question Paper"} PDF downloaded.`;
+ }catch(err){m.textContent="PDF could not be created: "+(err.message||err.code||"error")}
+};
+
+$("ctgen").onclick=async()=>{
+ const m=$("ctmsg"),k=kcourse();m.textContent="";
+ if(!k){m.textContent="Please enter the course code (and course name if custom) in Step 1 first.";return}
+ const{U,bad}=readUnits();if(bad){m.textContent="Step 1 (Course Setup) - "+bad;return}
+ const scope=$("ctscope").value;
+ const targetUnits=scope==="all"?U:U.filter(u=>String(u.no)===scope);
+
+ $("ctgen").disabled=true;$("ctsolregen").disabled=true;
+ const generated=[];let usedEngine="";
+
+ try{
+  for(let idx=0;idx<targetUnits.length;idx++){
+   const u=targetUnits[idx];
+   if(idx>0)await sleep(900);
+   m.textContent=`[${idx+1}/${targetUnits.length}] Generating Class Test ${u.no} (${u.title})…`;
+
+   const syllabusTxt=u.rows.map(r=>`${r.title}${u.tlos&&u.tlos[tkey(r.tlo)]?" ("+u.tlos[tkey(r.tlo)]+")":""}`).join("\n");
+   const prompt=`You are an experienced MSBTE diploma engineering faculty member at Trinity Polytechnic, Pune.
+Create a 10-mark Class Test Question Paper strictly from the syllabus of Unit ${u.no}:
+Course: ${k.name} (${k.code}), Semester: ${SEMW[k.sem-1]}
+Unit ${u.no}: ${u.title}
+Unit Course Outcome (CO${u.no}): ${u.costmt||"Apply concepts of "+u.title}
+
+SYLLABUS OF UNIT ${u.no} (ALL QUESTIONS MUST COME STRICTLY FROM THESE TOPICS ONLY):
+${syllabusTxt}
+
+REQUIRED PAPER PATTERN (TOTAL = 10 MARKS):
+- Q.1 (2 Marks): Short, crisp question (Define / State / List / Name) from early topics of Unit ${u.no}.
+- Q.2 (2 Marks): Short conceptual question (Draw / Classify / Write formula / Distinguish briefly) from middle topics of Unit ${u.no}.
+- Q.3 (2 Marks): Short application or explanation question (Explain briefly / State significance or uses) from later topics of Unit ${u.no}.
+- Q.4 (4 Marks): Descriptive / analytical / step-by-step procedural question covering a major core topic of Unit ${u.no}.
+
+Rules:
+1. Every single question MUST be strictly within the syllabus topics of Unit ${u.no} listed above. Do NOT include topics from other units.
+2. Questions must be concise, unambiguous, and formatted cleanly like standard MSBTE class test papers.
+3. Reply with ONLY a JSON array of 4 objects in order (qno 1 to 4):
+[{"qno":1,"text":"Define ...","marks":2},{"qno":2,"text":"Classify ...","marks":2},{"qno":3,"text":"State any four ...","marks":2},{"qno":4,"text":"Explain in detail ...","marks":4}]`;
+
+   let res=await askAI(prompt,"default"),arr=res&&res.data?extractArray(res.data):null;
+   if(res&&res.by)usedEngine=res.by;
+   if(!arr||arr.length<4){
+    await sleep(1800);
+    res=await askAI(prompt,"default");
+    arr=res&&res.data?extractArray(res.data):null;
+    if(res&&res.by)usedEngine=res.by;
+   }
+
+   const fixedMarks=[2,2,2,4];
+   let qs=[];
+   if(arr&&arr.length>=4){
+    qs=arr.slice(0,4).map((it,qi)=>({
+     qno:qi+1,
+     text:String(it.text||it.question||"").replace(/^Q\.?\s*\d+\s*[:.)\-]?\s*/i,"").trim(),
+     marks:fixedMarks[qi],
+     solution:""
+    })).filter(q=>q.text);
+   }
+   if(qs.length<4){
+    qs=fallbackClassTestQs(u);
+   }
+
+   const item={no:u.no,title:u.title,qs};
+   m.textContent=`[${idx+1}/${targetUnits.length}] Generating model solutions for Class Test ${u.no}…`;
+   await sleep(700);
+   const solEng=await generateClassTestSolutions(item,k);
+   if(solEng)usedEngine=solEng;
+
+   generated.push(item);
+  }
+
+  const byNo=new Map(CT_LIST.map(x=>[x.no,x]));
+  generated.forEach(g=>byNo.set(g.no,g));
+  CT_LIST=[...byNo.values()].sort((a,b)=>a.no-b.no);
+
+  renderCT();saveDraft();
+  m.textContent=`Generated ${generated.length} unit Class Test(s) (10 Marks each: 3×2M + 1×4M) with model solutions${usedEngine?" via "+usedEngine:""}.`;
+ }catch(e){
+  m.textContent="Something went wrong while generating Class Tests. Please try again.";
+ }finally{
+  $("ctgen").disabled=false;$("ctsolregen").disabled=false;
+ }
+};
+
+$("ctsolregen").onclick=async()=>{
+ const m=$("ctmsg"),k=kcourse();
+ if(!k||!CT_LIST.length){m.textContent="Generate Class Tests first.";return}
+ $("ctsolregen").disabled=true;$("ctgen").disabled=true;
+ try{
+  for(let i=0;i<CT_LIST.length;i++){
+   const item=CT_LIST[i];
+   if(i>0)await sleep(900);
+   m.textContent=`Regenerating solutions for Class Test ${item.no}… ${i+1} of ${CT_LIST.length}`;
+   await generateClassTestSolutions(item,k);
+  }
+  renderCT();saveDraft();
+  m.textContent="All Class Test model solutions updated.";
+ }catch(e){
+  m.textContent="Could not regenerate all solutions. Please try again.";
+ }finally{
+  $("ctsolregen").disabled=false;$("ctgen").disabled=false;
+ }
+};
+
+/* ---------- Class Test Question Paper PDF (Exact Match to Class Test Question Paper.docx) ---------- */
+function makeClassTestPDF(list,k){
+ const d=new window.jspdf.jsPDF({unit:"mm",format:"a4",orientation:"p"}),M=14,W=210,PH=297,CW=W-2*M;
+ const ay=$("ayear").value.trim()||ayCalc(new Date());
+ const dept=($("ctdept").value.trim()||"Department of Civil Engineering");
+ const div=$("kdiv").value.trim();
+ const prog=($("ctprog").value.trim()||(div?`CE-${div}`:"CE"));
+ const dur=($("ctdur").value.trim()||"00:30 Hrs");
+ const semName=SEMW[k.sem-1]||ROM[k.sem-1];
+ const fit=(t,w,sz)=>{t=san(t);d.setFontSize(sz);while(d.getTextWidth(t)>w-2&&sz>7.5){sz-=.5;d.setFontSize(sz)}return t};
+
+ list.forEach((ct,idx)=>{
+  if(idx)d.addPage();
+  const dt=CT_DATES[ct.no]||{};
+  const dateStr=dt.date?fd(pd(dt.date)):"____________________";
+  const timeStr=dt.time?san(dt.time):"____________________";
+  const totalM=ct.qs.reduce((s,q)=>s+(+q.marks||0),0);
+
+  // Outer clean page frame for crisp print alignment
+  d.setDrawColor(0);d.setLineWidth(.35);
+  d.rect(M,M,CW,PH-2*M);
+
+  // Top Institutional Header Box (matches Class Test Question Paper.docx)
+  let y=M;
+  const hdrH=34;
+  d.rect(M,y,CW,hdrH);
+  drawLogo(d,M+3,y+2.5,24,29);
+  d.setTextColor(0);
+  d.setFont("times","bold");d.setFontSize(10.5);d.text("KJEI's",116,y+7.5,{align:"center"});
+  d.setFontSize(18.5);d.text("TRINITY POLYTECHNIC, PUNE",116,y+15,{align:"center"});
+  d.setFont("times","normal");d.setFontSize(9.8);d.text("Sr. No. 25 &27, Near Bopdeo Ghat, Kondhawa Saswad Road Dist. Pune.",116,y+21.5,{align:"center"});
+  d.setTextColor(0,102,204);
+  const em="Email Id: trinitypoly2014@gmail.com";
+  d.text(em,116,y+27.5,{align:"center"});
+  const ew=d.getTextWidth(em);
+  d.setLineWidth(.2);d.setDrawColor(0,102,204);d.line(116-ew/2,y+28.3,116+ew/2,y+28.3);
+  d.setDrawColor(0);d.setTextColor(0);
+  y+=hdrH;
+
+  // Department, Academic Year & Class Test Title Block
+  y+=7.5;
+  d.setFont("times","bold");d.setFontSize(12);
+  d.text(san(dept),W/2,y,{align:"center"});
+  y+=6;
+  d.text(`Academic Year ${san(ay)}`,W/2,y,{align:"center"});
+  y+=8;
+  d.setFontSize(15);
+  const ctTitle=`Class Test ${ct.no}`;
+  d.text(ctTitle,W/2,y,{align:"center"});
+  const ctw=d.getTextWidth(ctTitle);
+  d.setLineWidth(.35);d.line(W/2-ctw/2,y+1.3,W/2+ctw/2,y+1.3);
+  y+=6.5;
+
+  // Aligned 2-Column Metadata Table (Program/Semester, Course/Code, Marks/Duration, Date/Time, Unit)
+  const col1W=112,col2W=CW-col1W,rowH=7.5;
+  const metaRows=[
+   [`Program: ${san(prog)}`,`Semester: ${san(semName)}`],
+   [`Course: ${san(k.name)}`,`Course Code: ${san(k.code)}`],
+   [`Max. Marks: ${totalM}`,`Duration: ${san(dur)}`],
+   [`Date: ${dateStr}`,`Time: ${timeStr}`]
+  ];
+  d.setLineWidth(.3);d.setDrawColor(0);
+  metaRows.forEach(([leftTxt,rightTxt])=>{
+   d.rect(M,y,col1W,rowH);
+   d.rect(M+col1W,y,col2W,rowH);
+   d.setFont("times","bold");
+   d.text(fit(leftTxt,col1W-3,11),M+2.5,y+5.1);
+   d.text(fit(rightTxt,col2W-3,11),M+col1W+2.5,y+5.1);
+   y+=rowH;
+  });
+
+  // Unit Reference Bar
+  d.setFillColor(241,245,249);
+  d.rect(M,y,CW,rowH,"FD");
+  d.setFont("times","bold");
+  d.text(fit(`Unit ${p2(ct.no)}: ${ct.title}`,CW-4,10.5),M+2.5,y+5.1);
+  y+=rowH;
+
+  // Note line
+  y+=7;
+  d.setFont("times","bold");d.setFontSize(11.5);
+  d.text("Note: All questions are compulsory.",M+3,y);
+  y+=4;
+  d.setLineWidth(.25);d.line(M+3,y,W-M-3,y);
+  y+=8;
+
+  // Questions List with Perfectly Aligned Left Q.No, Wrapped Question Text, and Right-Aligned Marks (2M / 4M)
+  const qNoX=M+4;
+  const qTxtX=M+16;
+  const marksColW=16;
+  const qTxtW=CW-16-marksColW-5;
+  const marksX=W-M-4;
+
+  ct.qs.forEach((q,qi)=>{
+   d.setFont("times","bold");d.setFontSize(12);
+   d.text(`Q.${qi+1}`,qNoX,y);
+
+   d.setFont("times","normal");d.setFontSize(12);
+   const qLines=d.splitTextToSize(san(q.text),qTxtW);
+   d.text(qLines,qTxtX,y);
+
+   d.setFont("times","bold");d.setFontSize(12);
+   d.text(`${q.marks}M`,marksX,y,{align:"right"});
+
+   const blockH=Math.max(10,qLines.length*5.6+5.5);
+   y+=blockH;
+  });
+
+  // Bottom Faculty / HOD Sign-off inside page frame
+  const signY=PH-M-8;
+  d.setFont("times","bold");d.setFontSize(10.5);
+  d.text("Course Teacher",M+5,signY);
+  d.text("HOD",W-M-5,signY,{align:"right"});
+ });
+ return d;
+}
+
+/* ---------- Class Test Model Solutions PDF ---------- */
+function makeClassTestSolPDF(list,k){
+ const d=new window.jspdf.jsPDF({unit:"mm",format:"a4",orientation:"p"}),M=14,W=210,PH=297,CW=W-2*M;
+ const ay=$("ayear").value.trim()||ayCalc(new Date());
+ const dept=($("ctdept").value.trim()||"Department of Civil Engineering");
+ const div=$("kdiv").value.trim();
+ const prog=($("ctprog").value.trim()||(div?`CE-${div}`:"CE"));
+ const semName=SEMW[k.sem-1]||ROM[k.sem-1];
+ const fit=(t,w,sz)=>{t=san(t);d.setFontSize(sz);while(d.getTextWidth(t)>w-2&&sz>7.5){sz-=.5;d.setFontSize(sz)}return t};
+
+ list.forEach((ct,idx)=>{
+  if(idx)d.addPage();
+  const totalM=ct.qs.reduce((s,q)=>s+(+q.marks||0),0);
+
+  const drawHead=cont=>{
+   let y=M;
+   d.setDrawColor(0);d.setLineWidth(.35);
+   d.rect(M,y,CW,32);
+   drawLogo(d,M+3,y+2,23,28);
+   d.setTextColor(0);
+   d.setFont("times","bold");d.setFontSize(10.5);d.text("KJEI's",116,y+7,{align:"center"});
+   d.setFontSize(18);d.text("TRINITY POLYTECHNIC, PUNE",116,y+14.5,{align:"center"});
+   d.setFont("times","normal");d.setFontSize(9.5);d.text("Sr. No. 25 &27, Near Bopdeo Ghat, Kondhawa Saswad Road Dist. Pune.",116,y+20.5,{align:"center"});
+   d.setTextColor(0,102,204);
+   const em="Email Id: trinitypoly2014@gmail.com";
+   d.text(em,116,y+26.5,{align:"center"});
+   const ew=d.getTextWidth(em);
+   d.setLineWidth(.2);d.setDrawColor(0,102,204);d.line(116-ew/2,y+27.3,116+ew/2,y+27.3);
+   d.setDrawColor(0);d.setTextColor(0);
+   y+=38;
+
+   d.setFont("times","bold");d.setFontSize(11.5);
+   d.text(`${san(dept)}  |  Academic Year ${san(ay)}`,W/2,y,{align:"center"});
+   y+=7;
+   d.setFontSize(14);
+   d.text(`Class Test ${ct.no} — Model Solutions${cont?" (Contd.)":""}`,W/2,y,{align:"center"});
+   y+=6.5;
+
+   const col1W=112,col2W=CW-col1W,rowH=7;
+   d.setLineWidth(.3);
+   d.rect(M,y,col1W,rowH);d.rect(M+col1W,y,col2W,rowH);
+   d.setFont("times","bold");
+   d.text(fit(`Program: ${san(prog)}   |   Semester: ${san(semName)}`,col1W-3,10.5),M+2.5,y+4.8);
+   d.text(fit(`Course Code: ${san(k.code)}   |   Max. Marks: ${totalM}`,col2W-3,10.5),M+col1W+2.5,y+4.8);
+   y+=rowH;
+
+   d.setFillColor(241,245,249);
+   d.rect(M,y,CW,rowH,"FD");
+   d.text(fit(`Course: ${san(k.name)}   |   Unit ${p2(ct.no)}: ${san(ct.title)}`,CW-4,10.5),M+2.5,y+4.8);
+   return y+rowH+5;
+  };
+
+  let y=drawHead(false);
+  const LIM=PH-M-16;
+
+  ct.qs.forEach((q,qi)=>{
+   const qTitle=san(`Q.${qi+1}  ${q.text}   [${q.marks} Marks]`);
+   d.setFont("times","bold");d.setFontSize(11);
+   const qL=d.splitTextToSize(qTitle,CW-5);
+   const qH=qL.length*4.6+3.8;
+
+   const solClean=san((q.solution||"(Solution not generated yet)").replace(/\*\*/g,""));
+   d.setFont("times","normal");d.setFontSize(10.5);
+   const sL=d.splitTextToSize(solClean,CW-5);
+   const sH=Math.max(10,sL.length*4.4+4.5);
+
+   if(y+qH+Math.min(sH,24)>LIM){
+    d.addPage();
+    y=drawHead(true);
+   }
+
+   d.setLineWidth(.3);d.setDrawColor(0);
+   d.setFillColor(232,240,254);
+   d.rect(M,y,CW,qH,"FD");
+   d.setFont("times","bold");d.setFontSize(11);d.setTextColor(0);
+   d.text(qL,M+2.5,y+4.5);
+   y+=qH;
+
+   let lineIdx=0;
+   while(lineIdx<sL.length){
+    const avail=LIM-y;
+    const maxLines=Math.max(2,Math.floor((avail-4.5)/4.4));
+    const chunk=sL.slice(lineIdx,lineIdx+maxLines);
+    const boxH=Math.max(9.5,chunk.length*4.4+4.5);
+    d.rect(M,y,CW,boxH);
+    d.setFont("times","normal");d.setFontSize(10.5);
+    d.text(chunk,M+2.5,y+4.5);
+    y+=boxH;
+    lineIdx+=chunk.length;
+    if(lineIdx<sL.length){
+     d.addPage();
+     y=drawHead(true);
+    }
+   }
+   y+=4;
+  });
+
+  if(y+16>PH-M){d.addPage();y=M+12}
+  y+=8;
+  d.setFont("times","bold");d.setFontSize(10.5);
+  d.text("Course Teacher",M,y);
+  d.text("HOD",W-M,y,{align:"right"});
+ });
+ return d;
+}
+
+$("ctpdf").onclick=()=>{
+ const m=$("ctmsg"),k=kcourse();
+ if(!CT_LIST.length||!k){m.textContent="Please generate the Class Tests first.";return}
+ if(!(window.jspdf&&window.jspdf.jsPDF)){m.textContent="PDF library did not load. Reload the page.";return}
+ try{
+  const ay=$("ayear").value.trim()||"2026-27";
+  const d=makeClassTestPDF(CT_LIST,k),fn=san(`Class_Tests_${k.code}_${ay}.pdf`).replace(/[^\w\-.]+/g,"_");
+  d.save(fn);m.textContent="All Unit Class Tests PDF downloaded (ready to print).";
+ }catch(e){m.textContent="PDF could not be created: "+(e.message||e.code||"error")}
+};
+$("ctsolpdf").onclick=()=>{
+ const m=$("ctmsg"),k=kcourse();
+ if(!CT_LIST.length||!k){m.textContent="Please generate the Class Tests and solutions first.";return}
+ if(!(window.jspdf&&window.jspdf.jsPDF)){m.textContent="PDF library did not load. Reload the page.";return}
+ try{
+  const ay=$("ayear").value.trim()||"2026-27";
+  const d=makeClassTestSolPDF(CT_LIST,k),fn=san(`Class_Test_Solutions_${k.code}_${ay}.pdf`).replace(/[^\w\-.]+/g,"_");
+  d.save(fn);m.textContent="All Class Test Model Solutions PDF downloaded.";
+ }catch(e){m.textContent="PDF could not be created: "+(e.message||e.code||"error")}
+};
+
+const STEPS=[["p2","1. Course Setup"],["p1","2. CO-PO-PSO Mapping"],["p5","3. K1 & K2 Plans"],["p4","4. Lesson Plans"],["p3","5. K7 Test Analysis"],["p6","6. Assignments"],["p7","7. Bright / Avg / Weak"],["p8","8. Class Tests"]];
 let CUR=0;
 const ayCalc=d=>{const y=d.getFullYear();return d.getMonth()>=5?y+"-"+String(y+1).slice(2):(y-1)+"-"+String(y).slice(2)};
 function syncShared(){
@@ -1487,6 +3244,9 @@ function showTab(i){
  [...$("tabbar").children].forEach((b,j)=>b.className="tab"+(j==i?" on":""));
  if(STEPS[i][0]==="p1")prefillCOs();
  if(STEPS[i][0]==="p5")renderSumm();
+ if(STEPS[i][0]==="p6"){syncAsnUnitControls();renderASN();}
+ if(STEPS[i][0]==="p7"){syncAsnUnitControls();renderDIF();}
+ if(STEPS[i][0]==="p8"){syncAsnUnitControls();renderCT();}
  window.scrollTo({top:0})}
 function goStep(i){if(CUR===0&&i>0&&!kcourse()){alert("Please enter a valid 6-digit course code (and course name if custom) in Step 1 first.");return}showTab(i)}
 $("tabbar").innerHTML=STEPS.map((s,i)=>`<button class="tab" data-i="${i}">${s[1]}</button>`).join("");
@@ -1519,6 +3279,21 @@ function saveDraft(){
     cos:[...document.querySelectorAll(".coin")].map(c=>c.value),
     S:S,
     LP:LP,
+    ASN:ASN,
+    ASN_DATES:ASN_DATES,
+    asnmax:$("asnmax").value,
+    asnqcnt:$("asnqcnt").value,
+    asndist:$("asndist").value,
+    DIF_ASN:DIF_ASN,
+    difcat:$("difcat").value,
+    difmax:$("difmax").value,
+    difqcnt:$("difqcnt").value,
+    difdist:$("difdist").value,
+    CT_LIST:CT_LIST,
+    CT_DATES:CT_DATES,
+    ctdept:$("ctdept").value,
+    ctprog:$("ctprog").value,
+    ctdur:$("ctdur").value,
     tests:[1,2].map(id=>{const t=readTest(id);return{cfg:t.cfg,co:t.co,bt:t.bt,ov:t.ov,rows:t.rows.map(r=>({roll:r.roll,m:r.m}))}})
    };
    localStorage.setItem(STORAGE_KEY,JSON.stringify(state));
@@ -1570,6 +3345,30 @@ function loadDraft(){
    LP=st.LP;renderLP();$("lpdl").disabled=false;
    $("lpmsg").textContent=`Restored ${LP.length} previously generated lesson plans.`;
   }
+  if(st.asnmax)$("asnmax").value=st.asnmax;
+  if(st.asnqcnt)$("asnqcnt").value=st.asnqcnt;
+  if(st.asndist)$("asndist").value=st.asndist;
+  if(st.ASN_DATES&&typeof st.ASN_DATES==="object")Object.assign(ASN_DATES,st.ASN_DATES);
+  if(Array.isArray(st.ASN)&&st.ASN.length){
+   ASN=st.ASN;renderASN();
+   $("asnmsg").textContent=`Restored ${ASN.length} previously generated unit assignment(s).`;
+  }
+  if(st.difcat)$("difcat").value=st.difcat;
+  if(st.difmax)$("difmax").value=st.difmax;
+  if(st.difqcnt)$("difqcnt").value=st.difqcnt;
+  if(st.difdist)$("difdist").value=st.difdist;
+  if(Array.isArray(st.DIF_ASN)&&st.DIF_ASN.length){
+   DIF_ASN=st.DIF_ASN;renderDIF();
+   $("difmsg").textContent=`Restored ${DIF_ASN.length} previously generated differentiated assignment(s) with solutions.`;
+  }
+  if(st.ctdept)$("ctdept").value=st.ctdept;
+  if(st.ctprog)$("ctprog").value=st.ctprog;
+  if(st.ctdur)$("ctdur").value=st.ctdur;
+  if(st.CT_DATES&&typeof st.CT_DATES==="object")Object.assign(CT_DATES,st.CT_DATES);
+  if(Array.isArray(st.CT_LIST)&&st.CT_LIST.length){
+   CT_LIST=st.CT_LIST;renderCT();
+   $("ctmsg").textContent=`Restored ${CT_LIST.length} previously generated unit Class Test(s) with solutions.`;
+  }
   if(Array.isArray(st.tests)){
    [1,2].forEach((id,idx)=>{
     const td=st.tests[idx];if(!td)return;
@@ -1592,6 +3391,7 @@ function loadDraft(){
   }
   updateCourseUI();
   renderHols();
+  syncAsnUnitControls();
  }catch(_){}
 }
 document.querySelector("main").addEventListener("input",saveDraft);
